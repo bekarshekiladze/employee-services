@@ -9,15 +9,31 @@
   <body>
     <!-- sidebar animation elements start -->
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" />
-    <div class="backdrop"></div>
+    <label for="sidebar-toggle" class="backdrop"></label>
     <aside id="side-menu" class="side-menu">
-      <ul>
-        <li>some content</li>
-        <li>1</li>
-        <li>2</li>
-        <li>3</li>
-        <li>4</li>
-      </ul>
+      <!-- profile -->
+      <div class="side-user-profile">
+        <div class="avatar">
+          <img
+            src="./assets/images/avatars/avat6.webp"
+            alt="Steve Cook"
+            class="img"
+          />
+        </div>
+        <h4 class="username">Steve Cook</h4>
+        <a class="logout-btn">Sign out</a>
+      </div>
+      <!-- navbar -->
+      <nav class="side-navbar">
+        <a href="#" class="side-nav-link active">address book</a>
+      </nav>
+      <!-- help -->
+      <div class="side-menu-support">
+        <button class="support-button">
+          <img class="support-img" src="./assets/images/icons/info.svg" alt="info" />
+          <span class="support-text">support</span>
+        </button>
+      </div>
     </aside>
     <!-- sidebar animation elements end -->
     <header class="header">
@@ -57,9 +73,8 @@
             </button>
           </div>
         </div>
-        <!-- Burger menu -->
+        <!-- Burger button-->
         <div class="burger-menu">
-          
           <label for="sidebar-toggle" class="burger-btn"><span></span></label>
         </div>
       </div>
