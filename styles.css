@@ -1,0 +1,327 @@
+/* ============= FONTS =============== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-VariableFont.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/Inter-Italic-VariableFont.ttf")
+    format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+/* ============= VARIABLES =============== */
+:root {
+  --secondary-font: Inter, sans-serif;
+  --max-width: 1900px;
+
+  --clr-blue: #225fbe;
+  --clr-light-blue: #5595ff;
+  --clr-dark-blue: #1853b3;
+  --clr-light-grey: #f6f8fe;
+
+  --header-height: 6.75rem;
+
+  --hamburger-width: 25px;
+  --hamburger-height: 25px;
+  --hamburger-bar-height: 0.25rem;
+}
+
+/* ============= GLOBAL CSS =============== */
+
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+@media screen and (max-width: 980px) {
+  html {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 12px;
+  }
+}
+html,
+body,
+main {
+  height: 100%;
+}
+
+body {
+  font-family: var(--secondary-font);
+  font-weight: 400;
+}
+
+main {
+  position: relative;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: unset;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* ============= GLOBAL CLASSES =============== */
+
+.img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.center {
+  margin: 0 auto;
+  max-width: var(--max-width);
+  width: 95vw;
+}
+
+/* ============= Page Styles =============== */
+
+/* 
+===========
+Header
+===========
+*/
+
+.header {
+  background: var(--clr-blue);
+  color: white;
+  box-shadow: inset 0 -0.45rem var(--clr-dark-blue);
+}
+
+.header-center {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* logo */
+.heading {
+  text-transform: uppercase;
+}
+.heading .heading-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.header-info,
+.header-info .support,
+.header-info .user-profile,
+.header-info .user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* navbar */
+.navbar {
+  height: 100%;
+}
+.navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  text-transform: capitalize;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 1rem 1.5rem;
+}
+.navbar .nav-link.active::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.45rem;
+  background: var(--clr-light-blue);
+  border-radius: 0.45rem;
+}
+
+/* header info */
+.header-info {
+  height: 3.25rem;
+  display: flex;
+  gap: 2rem;
+}
+.header-info .support {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+}
+
+.header-info .user-profile {
+  height: 100%;
+  display: flex;
+  gap: 4rem;
+}
+.header-info .user-profile .logout-btn {
+  display: grid;
+  place-content: center;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  border: none;
+}
+
+.header-info .user-profile .user-info {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+  height: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.user-info .user-info-content {
+  margin-left: -0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.user-info .user-info-content .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.user-info .user-info-content .username {
+  text-transform: uppercase;
+}
+
+.user-info .user-info-content .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.user-info .user-info-content .username {
+  text-transform: uppercase;
+}
+
+/* burger menu btn*/
+
+.burger-btn {
+  display: block;
+  width: var(--hamburger-width);
+  height: var(--hamburger-height);
+  position: relative;
+}
+
+.burger-btn span,
+.burger-btn::before,
+.burger-btn::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: var(--hamburger-bar-height);
+  transform-origin: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+}
+.burger-btn::before {
+  content: "";
+  top: 0;
+  transition: all 0.3s ease;
+}
+
+.burger-btn span {
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.25s ease-out;
+}
+
+.burger-btn::after {
+  content: "";
+  top: 100%;
+  transform: translateY(-100%);
+  transition: all 0.3s ease;
+}
+
+.sidebar-toggle:checked ~ header .burger-btn::before {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.sidebar-toggle:checked ~ header .burger-btn > span {
+  width: 0;
+  opacity: 0;
+}
+.sidebar-toggle:checked ~ header .burger-btn::after {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.burger-menu,
+.sidebar-toggle {
+  display: none;
+}
+
+.side-menu {
+  position: absolute;
+  z-index: 15;
+  background: rgba(61, 47, 47, 0.5);
+  top: var(--header-height);
+  left: 0;
+  width: 260px;
+  min-height: 100%;
+  transform: translateX(-100%);
+  transition: all 0.3s ease;
+}
+.sidebar-toggle:checked ~ .side-menu {
+  transform: translateX(0);
+}
+
+.backdrop {
+  position: absolute;
+  inset: var(--header-height) 0 0 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3 ease;
+  z-index: 14;
+}
+
+.sidebar-toggle:checked ~ .backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .header-info,
+  .navbar {
+    display: none;
+  }
+
+  .burger-menu {
+    display: block;
+  }
+}

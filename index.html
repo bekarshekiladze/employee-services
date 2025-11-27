@@ -3,11 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Employee Services</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header></header>
-    <main></main>
+    <!-- sidebar animation elements start -->
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" />
+    <div class="backdrop"></div>
+    <aside id="side-menu" class="side-menu">
+      <ul>
+        <li>some content</li>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+        <li>4</li>
+      </ul>
+    </aside>
+    <!-- sidebar animation elements end -->
+    <header class="header">
+      <div class="center header-center">
+        <!-- Heading -->
+        <div class="heading">
+          <small class="heading-subtitle">leverx</small>
+          <h2 class="heading-title">employee services</h2>
+        </div>
+        <!-- Navbar -->
+        <nav class="navbar">
+          <a href="#" class="nav-link active">address book</a>
+        </nav>
+        <!-- Info -->
+        <div class="header-info">
+          <!-- support info -->
+          <div class="support">
+            <img src="./assets/images/icons/info.svg" alt="info" />
+            <span>support</span>
+          </div>
+          <!-- user profile -->
+          <div class="user-profile">
+            <div class="user-info">
+              <div class="user-info-content">
+                <!-- avatar -->
+                <img
+                  class="img avatar"
+                  src="./assets/images/avatars/avat6.webp"
+                  alt="Steve Cook"
+                />
+                <!-- name -->
+                <p class="username">Steve Cook</p>
+              </div>
+            </div>
+            <button class="logout-btn">
+              <img src="./assets/images/icons/power.svg" alt="logout button" />
+            </button>
+          </div>
+        </div>
+        <!-- Burger menu -->
+        <div class="burger-menu">
+          
+          <label for="sidebar-toggle" class="burger-btn"><span></span></label>
+        </div>
+      </div>
+    </header>
+    <main class="main"></main>
   </body>
 </html>
