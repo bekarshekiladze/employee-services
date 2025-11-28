@@ -557,9 +557,10 @@ Main
   fill: var(--clr-blue);
 }
 
-/* employee list */
-.employee-list {
-  display: grid;
+/* employee list  grid-view*/
+.employee-grid {
+  /* display: grid; */
+  display: none;
   grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
   gap: 1rem;
 }
@@ -629,7 +630,5 @@ Main
   font-size: 1.1rem;
   font-weight: 500;
 }
-.employee-info .field {
-}
-.employee-info.door {
-}
+
+/* employee list  list-view*/
