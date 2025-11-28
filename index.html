@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Employee Services</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./assets/images/icons/user.svg"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -88,566 +93,595 @@
         </div>
       </header>
       <main class="main">
-        <div class="center main-center">
-          <!-- Search section -->
-          <aside class="search-section">
-            <!-- tabs -->
-            <div class="tabs-panel search-tabs">
-              <button class="search-tab active">
-                <p class="search-tab-name">basic search</p>
-              </button>
-              <button class="search-tab">
-                <p class="search-tab-name">advanced search</p>
-              </button>
-            </div>
-            <!-- form -->
-            <form action="404.html" class="simple-search">
-              <div class="form-group">
-                <input
-                  type="text"
-                  class="simple-search-input"
-                  placeholder="john Smith"
-                  name="search"
-                />
+        <!-- Desktop View Content -->
+        <div class="desktop-content">
+          <div class="center main-center-desktop">
+            <!-- Search section -->
+            <aside class="search-section">
+              <!-- tabs -->
+              <div class="tabs-panel search-tabs">
+                <button class="search-tab active">
+                  <p class="search-tab-name">basic search</p>
+                </button>
+                <button class="search-tab">
+                  <p class="search-tab-name">advanced search</p>
+                </button>
               </div>
-              <div class="form-group">
-                <button class="simple-search-submit">search</button>
-              </div>
-            </form>
-          </aside>
-          <!-- Employees section -->
-          <section class="employees-section">
-            <input
-              checked
-              type="radio"
-              id="grid-view-switch"
-              class="view-switch"
-              name="view-switch"
-            />
-            <input
-              type="radio"
-              id="list-view-switch"
-              class="view-switch"
-              name="view-switch"
-            />
-            <!-- tabs -->
-            <div class="tabs-panel employees-tabs">
-              <div class="panel-unit">
-                <p class="employees-count">9 employees displayed</p>
-              </div>
-              <div class="panel-unit">
-                <div class="view-type">
-                  <label for="grid-view-switch">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      height="24px"
-                      viewBox="0 -960 960 960"
-                      width="24px"
-                      fill="#232323"
-                      class="grid-view-icon active"
-                    >
-                      <path
-                        d="M340-540H200q-33 0-56.5-23.5T120-620v-140q0-33 23.5-56.5T200-840h140q33 0 56.5 23.5T420-760v140q0 33-23.5 56.5T340-540Zm-140-80h140v-140H200v140Zm140 500H200q-33 0-56.5-23.5T120-200v-140q0-33 23.5-56.5T200-420h140q33 0 56.5 23.5T420-340v140q0 33-23.5 56.5T340-120Zm-140-80h140v-140H200v140Zm560-340H620q-33 0-56.5-23.5T540-620v-140q0-33 23.5-56.5T620-840h140q33 0 56.5 23.5T840-760v140q0 33-23.5 56.5T760-540Zm-140-80h140v-140H620v140Zm140 500H620q-33 0-56.5-23.5T540-200v-140q0-33 23.5-56.5T620-420h140q33 0 56.5 23.5T840-340v140q0 33-23.5 56.5T760-120Zm-140-80h140v-140H620v140ZM340-620Zm0 280Zm280-280Zm0 280Z"
-                      />
-                    </svg>
-                  </label>
-                  <label for="list-view-switch">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      height="24px"
-                      viewBox="0 -960 960 960"
-                      width="24px"
-                      fill="#232323"
-                      class="list-view-icon"
-                    >
-                      <path
-                        d="M280-600v-80h560v80H280Zm0 160v-80h560v80H280Zm0 160v-80h560v80H280ZM160-600q-17 0-28.5-11.5T120-640q0-17 11.5-28.5T160-680q17 0 28.5 11.5T200-640q0 17-11.5 28.5T160-600Zm0 160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440Zm0 160q-17 0-28.5-11.5T120-320q0-17 11.5-28.5T160-360q17 0 28.5 11.5T200-320q0 17-11.5 28.5T160-280Z"
-                      />
-                    </svg>
-                  </label>
-                </div>
-              </div>
-            </div>
-            <!-- Employee Grid -->
-            <div class="employee-grid">
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat1.webp"
-                    alt="francesco reed"
+              <!-- form -->
+              <form action="404.html" class="simple-search">
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="simple-search-input"
+                    placeholder="john Smith"
+                    name="search"
                   />
-                  <h3 class="name">Francesco Reed</h3>
                 </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
+                <div class="form-group">
+                  <button class="simple-search-submit">search</button>
                 </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat2.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Lula Aguilar</h3>
+              </form>
+            </aside>
+            <!-- Employees section -->
+            <section class="employees-section">
+              <input
+                checked
+                type="radio"
+                id="grid-view-switch"
+                class="view-switch"
+                name="view-switch"
+              />
+              <input
+                type="radio"
+                id="list-view-switch"
+                class="view-switch"
+                name="view-switch"
+              />
+              <!-- tabs -->
+              <div class="tabs-panel employees-tabs">
+                <div class="panel-unit">
+                  <p class="employees-count">9 employees displayed</p>
                 </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat3.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Suzanne Taylor</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
+                <div class="panel-unit">
+                  <div class="view-type">
+                    <label for="grid-view-switch">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#232323"
+                        class="grid-view-icon active"
+                      >
+                        <path
+                          d="M340-540H200q-33 0-56.5-23.5T120-620v-140q0-33 23.5-56.5T200-840h140q33 0 56.5 23.5T420-760v140q0 33-23.5 56.5T340-540Zm-140-80h140v-140H200v140Zm140 500H200q-33 0-56.5-23.5T120-200v-140q0-33 23.5-56.5T200-420h140q33 0 56.5 23.5T420-340v140q0 33-23.5 56.5T340-120Zm-140-80h140v-140H200v140Zm560-340H620q-33 0-56.5-23.5T540-620v-140q0-33 23.5-56.5T620-840h140q33 0 56.5 23.5T840-760v140q0 33-23.5 56.5T760-540Zm-140-80h140v-140H620v140Zm140 500H620q-33 0-56.5-23.5T540-200v-140q0-33 23.5-56.5T620-420h140q33 0 56.5 23.5T840-340v140q0 33-23.5 56.5T760-120Zm-140-80h140v-140H620v140ZM340-620Zm0 280Zm280-280Zm0 280Z"
+                        />
+                      </svg>
+                    </label>
+                    <label for="list-view-switch">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        height="24px"
+                        viewBox="0 -960 960 960"
+                        width="24px"
+                        fill="#232323"
+                        class="list-view-icon"
+                      >
+                        <path
+                          d="M280-600v-80h560v80H280Zm0 160v-80h560v80H280Zm0 160v-80h560v80H280ZM160-600q-17 0-28.5-11.5T120-640q0-17 11.5-28.5T160-680q17 0 28.5 11.5T200-640q0 17-11.5 28.5T160-600Zm0 160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440Zm0 160q-17 0-28.5-11.5T120-320q0-17 11.5-28.5T160-360q17 0 28.5 11.5T200-320q0 17-11.5 28.5T160-280Z"
+                        />
+                      </svg>
+                    </label>
                   </div>
                 </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <div class="avatar-img-wrapper remote">
+              </div>
+              <!-- Employee Grid -->
+              <div class="employee-grid">
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
                     <img
                       class="img"
-                      src="./assets/images/avatars/avat4.webp"
+                      src="./assets/images/avatars/avat1.webp"
                       alt="francesco reed"
                     />
+                    <h3 class="name">Francesco Reed</h3>
                   </div>
-                  <h3 class="name">Fintan Cruz</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat5.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Brendana Krueger</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat7.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Luis Baker</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat8.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Jodie Foster</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat1.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Francesco Reed</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-              <!-- start of employee -->
-              <article class="employee">
-                <!-- avatar -->
-                <div class="avatar">
-                  <img
-                    class="img"
-                    src="./assets/images/avatars/avat9.webp"
-                    alt="francesco reed"
-                  />
-                  <h3 class="name">Arman Eaton</h3>
-                </div>
-                <!-- info -->
-                <div class="employee-info">
-                  <div class="field">
-                    <img
-                      src="./assets/images/icons/briefcase.svg"
-                      alt="briefcase"
-                    />
-                    <span>Web & Mobile</span>
-                  </div>
-                  <div class="door">
-                    <img src="./assets/images/icons/door.svg" alt="door" />
-                    <span>LPT1403</span>
-                  </div>
-                </div>
-              </article>
-              <!-- end of employee -->
-            </div>
-            <!-- Employee List -->
-            <div class="employees-list">
-              <table class="employees-table">
-                <thead>
-                  <tr>
-                    <th>
-                      <div class="table-header photo">
-                        <img
-                          src="./assets/images/icons/circle.svg"
-                          alt="circle"
-                        />
-                        <span class="th-text">Photo</span>
-                      </div>
-                    </th>
-                    <th>
-                      <div class="table-header name">
-                        <img
-                          src="./assets/images/icons/user.svg"
-                          alt="circle"
-                        />
-                        <span class="th-text">Name</span>
-                      </div>
-                    </th>
-                    <th>
-                      <div class="table-header department">
-                        <img
-                          src="./assets/images/icons/briefcase.svg"
-                          alt="circle"
-                        />
-                        <span class="th-text">Department</span>
-                      </div>
-                    </th>
-                    <th>
-                      <div class="table-header room">
-                        <img
-                          src="./assets/images/icons/door.svg"
-                          alt="circle"
-                        />
-                        <span class="th-text">Room</span>
-                      </div>
-                    </th>
-                  </tr>
-                  <tr class="spacer">
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat1.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Francesco Reed</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat2.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Lula Aguilar</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat2.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Lula Aguilar</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img remote">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat3.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Suzanne Taylor</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat3.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Suzanne Taylor</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <div class="avatar-img-wrapper remote">
                       <img
                         class="img"
                         src="./assets/images/avatars/avat4.webp"
-                        alt="Andrew Savage"
+                        alt="francesco reed"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Fintan Cruz</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                    </div>
+                    <h3 class="name">Fintan Cruz</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat5.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Brendana Krueger</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat5.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Brendana Krueger</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat7.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Luis Baker</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat7.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Luis Baker</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat8.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Jodie Foster</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat8.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Jodie Foster</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat9.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Francesco Reed</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                  <!-- single employee -->
-                  <tr class="employee">
-                    <td class="employee-img">
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat1.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Francesco Reed</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
                       <img
-                        class="img"
-                        src="./assets/images/avatars/avat10.webp"
-                        alt="Andrew Savage"
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
                       />
-                    </td>
-                    <td class="employee-name">
-                      <p>Arman Eaton</p>
-                    </td>
-                    <td class="employee-department">
-                      <p>Web & Mobile</p>
-                    </td>
-                    <td class="employee-room">
-                      <p>LPT1403</p>
-                    </td>
-                  </tr>
-                  <!-- end of  single employee -->
-                </tbody>
-              </table>
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+                <!-- start of employee -->
+                <article class="employee">
+                  <!-- avatar -->
+                  <div class="avatar">
+                    <img
+                      class="img"
+                      src="./assets/images/avatars/avat9.webp"
+                      alt="francesco reed"
+                    />
+                    <h3 class="name">Arman Eaton</h3>
+                  </div>
+                  <!-- info -->
+                  <div class="employee-info">
+                    <div class="field">
+                      <img
+                        src="./assets/images/icons/briefcase.svg"
+                        alt="briefcase"
+                      />
+                      <span>Web & Mobile</span>
+                    </div>
+                    <div class="door">
+                      <img src="./assets/images/icons/door.svg" alt="door" />
+                      <span>LPT1403</span>
+                    </div>
+                  </div>
+                </article>
+                <!-- end of employee -->
+              </div>
+              <!-- Employee List -->
+              <div class="employees-list">
+                <table class="employees-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <div class="table-header photo">
+                          <img
+                            src="./assets/images/icons/circle.svg"
+                            alt="circle"
+                          />
+                          <span class="th-text">Photo</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="table-header name">
+                          <img
+                            src="./assets/images/icons/user.svg"
+                            alt="circle"
+                          />
+                          <span class="th-text">Name</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="table-header department">
+                          <img
+                            src="./assets/images/icons/briefcase.svg"
+                            alt="circle"
+                          />
+                          <span class="th-text">Department</span>
+                        </div>
+                      </th>
+                      <th>
+                        <div class="table-header room">
+                          <img
+                            src="./assets/images/icons/door.svg"
+                            alt="circle"
+                          />
+                          <span class="th-text">Room</span>
+                        </div>
+                      </th>
+                    </tr>
+                    <tr class="spacer">
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat1.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Francesco Reed</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat2.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Lula Aguilar</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img remote">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat3.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Suzanne Taylor</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat4.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Fintan Cruz</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat5.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Brendana Krueger</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat7.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Luis Baker</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat8.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Jodie Foster</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat9.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Francesco Reed</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                    <!-- single employee -->
+                    <tr class="employee">
+                      <td class="employee-img">
+                        <img
+                          class="img"
+                          src="./assets/images/avatars/avat10.webp"
+                          alt="Andrew Savage"
+                        />
+                      </td>
+                      <td class="employee-name">
+                        <p>Arman Eaton</p>
+                      </td>
+                      <td class="employee-department">
+                        <p>Web & Mobile</p>
+                      </td>
+                      <td class="employee-room">
+                        <p>LPT1403</p>
+                      </td>
+                    </tr>
+                    <!-- end of  single employee -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Mobile View Content -->
+        <div class="mobile-content">
+          <!-- search toggle -->
+          <section class="search-panel-toggle">
+            <div class="center search-panel-center">
+              <img
+                src="./assets/images/icons/search.svg"
+                alt="magnifier"
+              /><span>open search panel</span>
+            </div>
+          </section>
+          <!-- employees list mobile -->
+          <section class="employees-mobile">
+            <div class="center">
+              <p>9 employees displayed</p>
+              <div class="employees-list">
+                <article class="employee">
+                  <div class="avatar"></div>
+                  <div class="department"></div>
+                </article>
+              </div>
             </div>
           </section>
         </div>
+        <!-- end of Mobile View Content -->
       </main>
     </div>
   </body>

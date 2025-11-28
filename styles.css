@@ -23,6 +23,7 @@
   --clr-blue: #225fbe;
   --clr-light-blue: #5595ff;
   --clr-dark-blue: #1853b3;
+  --clr-dark-blue2: #0d45a5;
   --clr-light-grey: #f6f8fe;
   --clr-light-grey2: #e5e5e6;
   --clr-dark-grey: #363f47;
@@ -443,16 +444,30 @@ Main
 .main {
   height: 100%;
 }
-.main-center {
+.main-center-desktop {
   height: 100%;
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 2.5rem;
 }
+.desktop-content {
+}
+
+.mobile-content {
+  display: none;
+}
+
 .tabs-panel {
   height: var(--tabs-panel-height);
 }
-/* Search section */
+
+/* 
+===========
+Search Section
+===========
+*/
+
+/* tabs */
 .search-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -512,8 +527,11 @@ Main
   text-transform: uppercase;
 }
 
-/* employees section */
-
+/* 
+===========
+Employees Section
+===========
+*/
 .employees-tabs {
   display: flex;
   justify-content: space-between;
@@ -736,4 +754,30 @@ Main
 }
 .employees-table .employee-img .img {
   border-radius: 50%;
+}
+/* Main's Desktop content <-> Mobile content */
+@media screen and (max-width: 60rem) {
+  .desktop-content {
+    display: none;
+  }
+  .mobile-content {
+    display: block;
+  }
+}
+
+/* 
+===========
+Mobile view content
+===========
+*/
+.mobile-content .search-panel-toggle {
+  height: 2.5rem;
+  background: var(--clr-dark-blue2);
+  color: rgba(255, 255, 255, 0.55);
+}
+.mobile-content .search-panel-center {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
