@@ -38,6 +38,7 @@
   --hamburger-bar-height: 2px;
 
   --box-shadow-underline: inset 0 -3px 0 var(--clr-light-grey2);
+  --box-shadow-1: 0.1rem 0.1rem 0.25rem rgba(11, 2, 88, 0.25);
 }
 
 /* ============= GLOBAL CSS =============== */
@@ -535,6 +536,8 @@ Main
 /* view types */
 .view-type {
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 0.5rem;
 }
 .grid-view-icon {
@@ -550,21 +553,35 @@ Main
 .grid-view-icon,
 .list-view-icon {
   fill: rgba(0, 0, 0, 0.35);
+  transition: all 0.1s ease;
 }
 
-.grid-view-icon.active,
-.list-view-icon.active {
+/* View Switch Logic */
+.employees-section .view-switch {
+  display: none;
+}
+#grid-view-switch:checked ~ .employees-tabs .grid-view-icon {
   fill: var(--clr-blue);
+}
+#list-view-switch:checked ~ .employees-tabs .list-view-icon {
+  fill: var(--clr-blue);
+}
+
+#grid-view-switch:checked ~ .employee-grid {
+  display: grid;
+}
+
+#list-view-switch:checked ~ .employees-list {
+  display: block;
 }
 
 /* employee list  grid-view*/
 .employee-grid {
-  /* display: grid; */
   display: none;
   grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
   gap: 1rem;
 }
-.employee {
+.employee-grid .employee {
   background: white;
   border-radius: 0.5rem;
   box-shadow: 0.1rem 0.1rem 0.25rem rgba(11, 2, 88, 0.25);
@@ -575,7 +592,7 @@ Main
   grid-template-rows: 1fr auto;
 }
 /* avatar */
-.employee .avatar {
+.employee-grid .employee .avatar {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -584,7 +601,7 @@ Main
 
   padding: 2rem 0;
 }
-.employee .avatar .name {
+.employee-grid .employee .avatar .name {
   font-size: 1.75rem;
 }
 .avatar-img-wrapper {
@@ -606,23 +623,21 @@ Main
   outline: 3px solid white;
   background-color: var(--clr-purple);
 }
-.employee .avatar .img {
+.employee-grid .employee .avatar .img {
   border-radius: 50%;
   width: 12rem;
   height: 12rem;
-
-  /* 9C4BC2 */
 }
 
 /* info */
-.employee-info {
+.employee-grid .employee-info {
   display: flex;
   justify-content: space-between;
   margin-top: 2rem;
 }
 
-.employee-info .field,
-.employee-info .door {
+.employee-grid .employee-info .field,
+.employee-grid .employee-info .door {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -632,3 +647,93 @@ Main
 }
 
 /* employee list  list-view*/
+.employees-list {
+  display: none;
+}
+.employees-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+/* header */
+
+.employees-table thead tr {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.25rem rgba(11, 2, 88, 0.25);
+}
+
+.employees-table thead th {
+  padding: 1.75rem;
+  text-align: left;
+  font-weight: 500;
+}
+.employees-table thead th:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.employees-table thead th:last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.employees-table thead tr.spacer {
+  opacity: 0;
+  pointer-events: none;
+}
+.employees-table thead tr.spacer th {
+  padding: 0;
+  padding-top: 0.5rem;
+}
+.employees-table .table-header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+/* body */
+.employees-table tbody tr {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.25rem rgba(11, 2, 88, 0.25);
+}
+.employees-table .employee:first-child td:first-child {
+  border-radius: 0.5rem 0 0 0;
+}
+.employees-table .employee:first-child td:last-child {
+  border-radius: 0 0.5rem 0 0;
+}
+.employees-table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 0.5rem;
+}
+.employees-table tbody tr:last-child td:last-child {
+  border-radius: 0 0 0.5rem 0;
+}
+
+.employees-table tbody td {
+  padding: 1.75rem;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* single employee */
+.employees-table .employee-img {
+  width: 5.5rem;
+  height: 5.5rem;
+  position: relative;
+}
+.employees-table .employee-img.remote::after {
+  content: "";
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  background-image: url(./assets/images/icons/home.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+
+  left: 1.75rem;
+  bottom: 1.75rem;
+
+  border-radius: 50%;
+  outline: 3px solid white;
+  background-color: var(--clr-purple);
+}
+.employees-table .employee-img .img {
+  border-radius: 50%;
+}
