@@ -543,11 +543,11 @@ Employees Section
   font-size: 1.1rem;
   font-weight: 600;
 }
-.employees-count,
-.view-type {
+.desktop-content .employees-count,
+.desktop-content .view-type {
   margin-bottom: -1rem;
 }
-.employees-count {
+.desktop-content .employees-count {
   font-weight: 500;
 }
 
@@ -665,7 +665,7 @@ Employees Section
 }
 
 /* employee list  list-view*/
-.employees-list {
+.desktop-content .employees-list {
   display: none;
 }
 .employees-table {
@@ -780,4 +780,49 @@ Mobile view content
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.mobile-content .employees-count {
+  height: 4rem;
+  line-height: 4rem;
+}
+.mobile-content .employees-list {
+}
+/* single employee */
+.mobile-content .employee {
+  background: white;
+  height: 7.25rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--box-shadow-1);
+
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.mobile-content .avatar {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 1rem;
+  padding: 1rem 1rem 0.5rem 1rem;
+  box-shadow: var(--box-shadow-underline);
+}
+.mobile-content .avatar .img {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+}
+.mobile-content .username {
+}
+.mobile-content .department {
+  margin-left: 4.125rem;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.mobile-content .department-name {
+  color: var(--clr-dark-blue);
+  font-size: 0.75rem;
 }
