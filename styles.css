@@ -439,7 +439,8 @@ Side Menu
   background: rgba(61, 47, 47, 0.5);
   top: var(--header-height);
   left: 0;
-  width: 15rem;
+  /* width: 15rem; */
+  width: 20rem;
   min-height: calc(100% - var(--header-height));
   transform: translateX(-100%);
   transition: all 0.3s ease;
@@ -478,18 +479,22 @@ Side Menu
 }
 .side-user-profile .avatar {
   grid-area: avatar;
-  width: 3rem;
-  height: 3rem;
+  /* width: 3rem; */
+  /* height: 3rem; */
+  width: 5rem;
+  height: 5rem;
   border-radius: 50%;
   overflow: hidden;
 }
 .side-user-profile .username {
   grid-area: name;
   align-self: end;
-  font-size: 0.8rem;
+  /* font-size: 0.8rem; */
+  font-size: 1.1rem;
 }
 .side-user-profile .logout-btn {
-  font-size: 0.7rem;
+  /* font-size: 0.7rem; */
+  font-size: 1rem;
   grid-area: logout;
   color: var(--clr-red);
   text-decoration: underline;
@@ -498,7 +503,8 @@ Side Menu
 /* nav */
 .side-navbar {
   text-transform: capitalize;
-  font-size: 0.75rem;
+  /* font-size: 0.75rem; */
+  font-size: 0.9rem;
   font-weight: 600;
   padding: 1rem 1.5rem 2rem;
 
@@ -518,19 +524,68 @@ Side Menu
   gap: 0.25rem;
   color: white;
   text-transform: uppercase;
-  padding: 0.5rem 0.75rem;
+  /* padding: 0.5rem 0.75rem; */
+  padding: 0.75rem 1.2rem;
   background: var(--clr-blue);
   border-radius: 10rem;
 }
 
 .side-menu-support .support-img {
-  width: 1rem;
-  height: 1rem;
+  /* width: 1rem; */
+  /* height: 1rem; */
+  width: 1.2rem;
+  height: 1.2rem;
 }
 .side-menu-support .support-text {
-  font-size: 0.55rem;
+  /* font-size: 0.55rem; */
+  font-size: 0.75rem;
 }
 
+@media screen and (max-width: 30rem) {
+  /* 
+===========
+Side Menu
+===========
+*/
+
+  .side-menu {
+    width: 15rem;
+  }
+  .sidebar-toggle:checked ~ .side-menu {
+    transform: translateX(0);
+  }
+
+  /* user profile */
+  .side-user-profile .avatar {
+    width: 3rem;
+    height: 3rem;
+  }
+  .side-user-profile .username {
+    font-size: 0.8rem;
+  }
+  .side-user-profile .logout-btn {
+    font-size: 0.7rem;
+  }
+
+  /* nav */
+  .side-navbar {
+    font-size: 0.75rem;
+  }
+
+  /* support */
+  .side-menu-support .support-button {
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .side-menu-support .support-img {
+    width: 1rem;
+    height: 1rem;
+  }
+  .side-menu-support .support-text {
+    font-size: 0.55rem;
+  }
+}
 /* 
 ===========
 Main
@@ -555,7 +610,16 @@ Main
 .tabs-panel {
   height: var(--tabs-panel-height);
 }
-
+@media screen and (max-width: 80rem) {
+  .main-center-desktop {
+    gap: 1rem;
+  }
+}
+@media screen and (max-width: 60rem) {
+  .main-center-desktop {
+    gap: 0.5rem;
+  }
+}
 /* 
 ===========
 Search Section
@@ -660,8 +724,10 @@ Search Section
 @media screen and (max-width: 80rem) {
   /* tabs */
   .search-tab {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
+    letter-spacing: -0.05rem;
     font-weight: 600;
+    white-space: nowrap;
   }
 
   /* simple form */
@@ -679,6 +745,9 @@ Search Section
   .simple-search-input {
     padding: 0 2.5rem;
   }
+  .simple-search-input::placeholder {
+    font-size: 0.85rem;
+  }
   .simple-search-submit {
     font-size: 0.95rem;
   }
@@ -691,23 +760,22 @@ Search Section
 Employees Section
 ===========
 */
+
+/* tabs */
 .employees-tabs {
   display: flex;
   justify-content: space-between;
 }
-.panel-unit {
+.employees-tabs .panel-unit {
   display: grid;
   place-content: center;
 
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .desktop-content .employees-count,
 .desktop-content .view-type {
   margin-bottom: -1rem;
-}
-.desktop-content .employees-count {
-  font-weight: 500;
 }
 
 /* view types */
@@ -767,7 +835,9 @@ Employees Section
 
   display: grid;
   grid-template-rows: 1fr auto;
+  align-content: center;
 }
+
 /* avatar */
 .employee-grid .employee .avatar {
   display: flex;
@@ -823,6 +893,66 @@ Employees Section
   font-weight: 500;
 }
 
+@media screen and (max-width: 80rem) {
+  /* tabs */
+  .employees-tabs .panel-unit {
+    font-size: 1rem;
+  }
+
+  /* view types */
+  .view-type {
+    gap: 0.25rem;
+  }
+  .grid-view-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .list-view-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* employee list  grid-view*/
+  .employee-grid {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.5rem;
+  }
+  .employee-grid .employee {
+    padding: 1.75rem;
+    height: 26rem;
+  }
+
+  /* avatar */
+  .employee-grid .employee .avatar {
+    gap: 1rem;
+
+    padding: 2rem 0;
+  }
+  .employee-grid .employee .avatar .name {
+    font-size: 1.5rem;
+  }
+
+  .avatar-img-wrapper.remote::after {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
+  .employee-grid .employee .avatar .img {
+    width: 10rem;
+    height: 10rem;
+  }
+
+  /* info */
+  .employee-grid .employee-info {
+    margin-top: 1.75rem;
+  }
+
+  .employee-grid .employee-info .field,
+  .employee-grid .employee-info .door {
+    gap: 0.4rem;
+    font-size: 0.85rem;
+  }
+}
+
 /* employee list  list-view*/
 .desktop-content .employees-list {
   display: none;
@@ -865,6 +995,7 @@ Employees Section
   align-items: center;
   gap: 0.25rem;
 }
+
 /* body */
 .employees-table tbody tr {
   background: white;
@@ -917,8 +1048,8 @@ Employees Section
   background-repeat: no-repeat;
   background-position: center;
 
-  left: 1.75rem;
-  bottom: 1.75rem;
+  left: 1.5rem;
+  bottom: 1.5rem;
 
   border-radius: 50%;
   outline: 3px solid white;
@@ -927,6 +1058,76 @@ Employees Section
 .employees-table .employee-img .img {
   border-radius: 50%;
 }
+
+@media screen and (max-width: 80rem) {
+  /* employee list  list-view*/
+
+  /* header */
+  .employees-table thead th {
+    padding: 1.5rem;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  /* body */
+  .employees-table tbody td {
+    padding: 1.5rem;
+  }
+  .employees-table tbody td.employee-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .employees-table tbody td.employee-department {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .employees-table tbody td.employee-room {
+    font-size: 0.95rem;
+  }
+
+  /* single employee */
+  .employees-table .employee-img {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media screen and (max-width: 60rem) {
+  /* employee list  list-view*/
+
+  /* header */
+  .employees-table thead th {
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* body */
+  .employees-table tbody td {
+    padding: 0.5rem;
+  }
+  .employees-table tbody td.employee-name {
+    font-size: 1rem;
+  }
+  .employees-table tbody td.employee-department {
+    font-size: 0.95rem;
+  }
+  .employees-table tbody td.employee-room {
+    font-size: 0.9rem;
+  }
+
+  /* single employee */
+  .employees-table .employee-img.remote::after {
+    width: 1.75rem;
+    height: 1.75rem;
+
+    left: 0.5rem;
+    bottom: 0.5rem;
+
+    border-radius: 50%;
+    outline: 0.25rem solid white;
+  }
+}
+
 /* Main's Desktop content <-> Mobile content */
 @media screen and (max-width: 48rem) {
   .desktop-content {
@@ -957,6 +1158,7 @@ Mobile view content
 .mobile-content .employees-count {
   height: 4rem;
   line-height: 4rem;
+  text-align: center;
 }
 .mobile-content .employees-list {
 }
@@ -971,12 +1173,13 @@ Mobile view content
   grid-template-rows: auto auto;
 }
 .mobile-content .employee:not(:last-child) {
-  margin-bottom: 0.25rem;
+  margin-bottom: 1rem;
 }
 .mobile-content .avatar {
   display: flex;
   align-items: center;
-  justify-content: start;
+  /* justify-content: start; */
+  justify-content: center;
   gap: 1rem;
   padding: 1rem 1rem 0.5rem 1rem;
   box-shadow: var(--box-shadow-underline);
@@ -986,12 +1189,12 @@ Mobile view content
   height: 3.125rem;
   border-radius: 50%;
 }
-.mobile-content .username {
-}
+
 .mobile-content .department {
-  margin-left: 4.125rem;
+  /* margin-left: 4.125rem; */
   display: flex;
-  justify-content: start;
+  /* justify-content: start; */
+  justify-content: center;
   align-items: center;
   gap: 0.5rem;
   padding: 0 1rem;
@@ -1000,4 +1203,28 @@ Mobile view content
 .mobile-content .department-name {
   color: var(--clr-dark-blue);
   font-size: 0.75rem;
+}
+
+@media screen and (max-width: 30rem) {
+  /* 
+===========
+Mobile view content
+===========
+*/
+  .mobile-content .employees-count {
+    text-align: start;
+  }
+
+  .mobile-content .avatar {
+    justify-content: start;
+  }
+
+  .mobile-content .department {
+    margin-left: 4.125rem;
+    justify-content: start;
+  }
+
+  .mobile-content .employee:not(:last-child) {
+    margin-bottom: 0.25rem;
+  }
 }
