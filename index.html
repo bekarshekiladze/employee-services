@@ -66,7 +66,7 @@
             </button>
             <!-- user profile -->
             <div class="user-profile">
-              <div class="user-info">
+              <button class="user-info">
                 <div class="user-info-content">
                   <!-- avatar -->
                   <img
@@ -77,7 +77,7 @@
                   <!-- name -->
                   <p class="username">Steve Cook</p>
                 </div>
-              </div>
+              </button>
               <button class="logout-btn">
                 <img
                   src="./assets/images/icons/power.svg"
@@ -99,15 +99,32 @@
             <!-- Search section -->
             <aside class="search-section">
               <!-- tabs -->
+              <input
+                type="radio"
+                checked
+                name="search-tab"
+                id="basic-search-toggle"
+              />
+              <input
+                type="radio"
+                name="search-tab"
+                id="advanced-search-toggle"
+              />
               <div class="tabs-panel search-tabs">
-                <button class="search-tab active">
+                <label
+                  for="basic-search-toggle"
+                  class="search-tab basic-search-tab"
+                >
                   <p class="search-tab-name">basic search</p>
-                </button>
-                <button class="search-tab">
+                </label>
+                <label
+                  for="advanced-search-toggle"
+                  class="search-tab advanced-search-tab"
+                >
                   <p class="search-tab-name">advanced search</p>
-                </button>
+                </label>
               </div>
-              <!-- form -->
+              <!-- basic form -->
               <form action="404.html" class="simple-search">
                 <div class="form-group">
                   <input
@@ -120,6 +137,57 @@
                 <div class="form-group">
                   <button class="simple-search-submit">search</button>
                 </div>
+              </form>
+              <!-- advanced form -->
+              <form action="404.html" class="advanced-search">
+                <!-- input group -->
+                <div class="input-group">
+                  <p class="group-name">Name</p>
+                  <input type="text" placeholder="john Smith" />
+                </div>
+
+                <!-- input group -->
+                <div class="input-group">
+                  <p class="group-name">Email</p>
+                  <input type="email" placeholder="john.smith@leverx.com" />
+                </div>
+
+                <div class="form-group">
+                  <!-- input group -->
+                  <div class="input-group">
+                    <p class="group-name">Phone</p>
+                    <input type="email" placeholder="john.smith@leverx.com" />
+                  </div>
+                  <!-- input group -->
+                  <div class="input-group">
+                    <p class="group-name">Skype</p>
+                    <input type="email" placeholder="john.smith@leverx.com" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <!-- input group -->
+                  <div class="input-group">
+                    <p class="group-name">Building</p>
+                    <select name="" id="">
+                      <option value="any">Any</option>
+                    </select>
+                  </div>
+                  <!-- input group -->
+                  <div class="input-group">
+                    <p class="group-name">Room</p>
+                    <input type="email" placeholder="303.1" />
+                  </div>
+                </div>
+
+                <!-- input group -->
+                <div class="input-group">
+                  <p class="group-name">Department</p>
+                  <select name="" id="">
+                    <option value="any">Any</option>
+                  </select>
+                </div>
+                <button class="advanced-search-submit">search</button>
               </form>
             </aside>
             <!-- Employees section -->
@@ -144,7 +212,7 @@
                 </div>
                 <div class="panel-unit">
                   <div class="view-type">
-                    <label for="grid-view-switch">
+                    <label for="grid-view-switch" tabindex="0">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         height="24px"
@@ -158,7 +226,7 @@
                         />
                       </svg>
                     </label>
-                    <label for="list-view-switch">
+                    <label for="list-view-switch" tabindex="0">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         height="24px"
