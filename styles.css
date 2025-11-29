@@ -301,8 +301,11 @@ Header
   opacity: 1;
   pointer-events: auto;
 }
+.sidebar-toggle:checked ~ .main {
+  overflow-y: hidden;
+}
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 48rem) {
   .header-info,
   .navbar {
     display: none;
@@ -312,7 +315,7 @@ Header
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 48rem) {
   :root {
     --header-height: 3.125rem;
   }
@@ -684,7 +687,8 @@ Employees Section
 .employees-table thead th {
   padding: 1.75rem;
   text-align: left;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 1.125rem;
 }
 .employees-table thead th:first-child {
   border-radius: 0.5rem 0 0 0.5rem;
@@ -729,6 +733,18 @@ Employees Section
   text-align: left;
   font-weight: 500;
 }
+.employees-table tbody td.employee-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.employees-table tbody td.employee-department {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.employees-table tbody td.employee-room {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
 
 /* single employee */
 .employees-table .employee-img {
@@ -756,7 +772,7 @@ Employees Section
   border-radius: 50%;
 }
 /* Main's Desktop content <-> Mobile content */
-@media screen and (max-width: 60rem) {
+@media screen and (max-width: 48rem) {
   .desktop-content {
     display: none;
   }
@@ -797,6 +813,9 @@ Mobile view content
 
   display: grid;
   grid-template-rows: auto auto;
+}
+.mobile-content .employee:not(:last-child) {
+  margin-bottom: 0.25rem;
 }
 .mobile-content .avatar {
   display: flex;
