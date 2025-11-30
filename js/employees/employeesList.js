@@ -19,6 +19,7 @@ export const renderEmployeesList = (employees) => {
       fragment.append(clone);
     });
 
+    list.innerHTML = "";
     list.append(fragment);
   } catch (error) {
     table.innerHTML = `<p>Error loading employees: ${error.message}</p>`;

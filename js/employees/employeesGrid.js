@@ -2,6 +2,7 @@ export const renderEmployeesGrid = (employees) => {
   const grid = document.querySelector(".employee-grid");
   const fragment = document.createDocumentFragment();
   const template = document.getElementById("grid-employee-template");
+  const countEl = document.querySelector(".employees-section  .count");
 
   try {
     employees.forEach((employee) => {
@@ -17,6 +18,8 @@ export const renderEmployeesGrid = (employees) => {
       fragment.append(clone);
     });
 
+    countEl.textContent = employees.length;
+    grid.innerHTML = "";
     grid.append(fragment);
   } catch (error) {
     grid.innerHTML = `<p>Error loading employees: ${error.message}</p>`;

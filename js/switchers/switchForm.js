@@ -4,7 +4,6 @@ const advancedForm = document.querySelector(".search-section .advanced-search");
 
 searchPanel.addEventListener("click", (event) => {
   const tab = event.target.closest(".search-tab");
-  console.log(tab);
 
   if (!tab) return;
 
