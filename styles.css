@@ -1057,6 +1057,9 @@ Employees Section
 }
 .employees-table .employee-img .img {
   border-radius: 50%;
+  /* height: 100%; */
+  width: 100%;
+  aspect-ratio: 1/1;
 }
 
 @media screen and (max-width: 80rem) {
