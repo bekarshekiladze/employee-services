@@ -8,7 +8,6 @@ import { renderEmployees } from "./js/employees/renderEmployees.js";
 
 const employees = await getData("assets/data/employees.json");
 
-// render employees
 renderEmployees(employees);
 
 // init basic form

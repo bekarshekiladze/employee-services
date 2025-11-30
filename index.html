@@ -10,7 +10,7 @@
       href="./assets/images/icons/user.svg"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="./script.js" type="module"></script>
+    <script src="./index.js" type="module"></script>
   </head>
   <body>
     <div class="container">
@@ -218,6 +218,7 @@
               </div>
               <!-- Employee Grid -->
               <div class="employee-grid active"></div>
+
               <!-- Employee List -->
               <div class="employees-list">
                 <table class="employees-table">
@@ -366,3 +367,19 @@
   </article>
 </template>
 <!-- ***EMPLOYEE TEMPLATE HERE*** -->
+
+<!-- ***NOT FOUND TEMPLATE HERE*** -->
+<template id="nothing-found-template">
+  <div class="nothing-found">
+    <img
+      src="./assets/images/not-found.webp"
+      alt="not found"
+      class="nothing-found-image img"
+    />
+    <h4 class="nothing-found-title">Nothing found</h4>
+    <p class="nothing-found-text">
+      No result match your search. Consider trying different search request
+    </p>
+  </div>
+</template>
+<!-- ***NOT FOUND TEMPLATE HERE*** -->
