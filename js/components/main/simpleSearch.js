@@ -26,5 +26,3 @@ export const initiateBasicForm = (employees) => {
     renderEmployees(filteredEmployees);
   });
 };
-
-

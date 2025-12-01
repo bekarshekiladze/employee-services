@@ -1,12 +1,14 @@
+import { mobileListTemplate } from "./templates/mobileListTemplate.js";
+
 export const renderEmployeesListMobile = (employees) => {
   const list = document.querySelector(".employees-mobile .employees-list");
   const fragment = document.createDocumentFragment();
-  const template = document.getElementById("employees-list-mobile");
   const countEl = document.querySelector(".employees-mobile  .count");
 
   try {
     employees.forEach((employee) => {
-      const clone = template.content.cloneNode(true);
+      const clone = mobileListTemplate();
+
       clone.querySelector(".employee .img").src = employee.user_avatar;
       clone.querySelector(".employee .img").alt = employee.first_name;
       clone.querySelector(

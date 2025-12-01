@@ -1,9 +1,13 @@
-import { notFound } from "./notFound.js";
+import { notFoundCreator } from "./notFound.js";
+import { gridTemplate } from "./templates/gridTemplate.js";
+
+
+
+const notFound = notFoundCreator();
 
 export const renderEmployeesGrid = (employees) => {
   const grid = document.querySelector(".employee-grid");
   const fragment = document.createDocumentFragment();
-  const template = document.getElementById("grid-employee-template");
   const countEl = document.querySelector(".employees-section  .count");
 
   countEl.textContent = employees.length;
@@ -18,7 +22,8 @@ export const renderEmployeesGrid = (employees) => {
 
   try {
     employees.forEach((employee) => {
-      const clone = template.content.cloneNode(true);
+      const clone = gridTemplate();
+
       clone.querySelector(".avatar .img").src = employee.user_avatar;
       clone.querySelector(".avatar .img").alt = employee.first_name;
       clone.querySelector(

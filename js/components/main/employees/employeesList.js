@@ -1,12 +1,13 @@
+import { listTemplate } from "./templates/listTemplate.js";
+
 export const renderEmployeesList = (employees) => {
   const table = document.querySelector(".employees-table");
   const list = document.querySelector(".employees-list-desktop");
   const fragment = document.createDocumentFragment();
-  const template = document.getElementById("list-employee-template");
 
   try {
     employees.forEach((employee) => {
-      const clone = template.content.cloneNode(true);
+      const clone = listTemplate();
       clone.querySelector(".employee-img .img").src = employee.user_avatar;
       clone.querySelector(".employee-img .img").alt = employee.first_name;
       clone.querySelector(

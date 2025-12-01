@@ -94,6 +94,9 @@ ul {
 }
 
 /* ============= GLOBAL CLASSES =============== */
+#root {
+  height: 100%;
+}
 
 .img {
   width: 100%;
