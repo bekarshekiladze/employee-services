@@ -306,9 +306,6 @@ Header
   opacity: 1;
   pointer-events: auto;
 }
-.main {
-  overflow-y: hidden;
-}
 
 @media screen and (max-width: 48rem) {
   .header-info,
@@ -463,7 +460,7 @@ Side Menu
   background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3 ease;
+  transition: opacity 0.3s ease;
   z-index: 14;
 }
 
@@ -602,8 +599,6 @@ Main
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 2.5rem;
-}
-.desktop-content {
 }
 
 .mobile-content {
@@ -746,8 +741,6 @@ Search Section
     font-size: 0.85rem;
   }
 }
-@media screen and (max-width: 60rem) {
-}
 
 /* 
 ===========
@@ -871,7 +864,7 @@ Not Found Element
 /* employee list  grid-view*/
 .employee-grid {
   display: none;
-  grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+  grid-template-columns: repeat(3, minmax(10rem, 1fr));
   gap: 1rem;
 }
 .employee-grid .employee {
@@ -962,7 +955,7 @@ Not Found Element
 
   /* employee list  grid-view*/
   .employee-grid {
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-template-columns: repeat(2, minmax(17rem, 1fr));
     gap: 0.5rem;
   }
   .employee-grid .employee {

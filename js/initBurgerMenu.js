@@ -15,3 +15,12 @@ backDrop.addEventListener("click", (e) => {
   sideBar.classList.toggle("open");
   burgerBtn.classList.toggle("open");
 });
+
+sideBar.addEventListener("transitionend", () => {
+  const mainElement = document.querySelector(".main");
+  if (sideBar.classList.contains("open")) {
+    mainElement.style.overflow = "hidden";
+  } else {
+    mainElement.style.overflow = "";
+  }
+});
