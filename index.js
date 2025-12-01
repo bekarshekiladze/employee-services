@@ -1,3 +1,23 @@
+import Router from "./js/Router.js";
 import { Home } from "./js/pages/home.js";
 
-Home();
+const root = document.getElementById("root");
+const clearRoot = () => (root.innerHTML = "");
+
+Router.add("/", () => {
+  clearRoot();
+  Home();
+});
+Router.add("/user/:id", (params) => {
+  clearRoot();
+  root.innerHTML = `<h1>User ID: ${params.id}</h1>`;
+});
+
+Router.setNotFound(() => {
+  clearRoot();
+  root.innerHTML = `<h1>404 - Not Found: </h1><a href='/'>Go Home</a>`;
+});
+
+window.addEventListener("DOMContentLoaded", () => Router.init());
+
+Router.navigate("/")
