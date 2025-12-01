@@ -19,5 +19,3 @@ Router.setNotFound(() => {
 });
 
 window.addEventListener("DOMContentLoaded", () => Router.init());
-
-Router.navigate("/")
