@@ -284,29 +284,29 @@ Header
   transition: all 0.3s ease;
 }
 
-.sidebar-toggle:checked ~ header .burger-btn::before {
+.burger-btn.open::before {
   top: 50%;
   transform: translateY(-50%) rotate(45deg);
 }
-.sidebar-toggle:checked ~ header .burger-btn > span {
+.burger-btn.open > span {
   width: 0;
   opacity: 0;
 }
-.sidebar-toggle:checked ~ header .burger-btn::after {
+.burger-btn.open::after {
   top: 50%;
   transform: translateY(-50%) rotate(-45deg);
 }
 
 .burger-menu,
-.sidebar-toggle {
+.sidebar-toggl {
   display: none;
 }
 
-.sidebar-toggle:checked ~ .backdrop {
+.backdrop.open {
   opacity: 1;
   pointer-events: auto;
 }
-.sidebar-toggle:checked ~ .main {
+.main {
   overflow-y: hidden;
 }
 
@@ -453,7 +453,7 @@ Side Menu
   background: white;
   color: var(--clr-dark-grey);
 }
-.sidebar-toggle:checked ~ .side-menu {
+.side-menu.open {
   transform: translateX(0);
 }
 
@@ -554,7 +554,7 @@ Side Menu
   .side-menu {
     width: 15rem;
   }
-  .sidebar-toggle:checked ~ .side-menu {
+  .side-menu.open {
     transform: translateX(0);
   }
 

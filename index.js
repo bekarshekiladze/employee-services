@@ -3,6 +3,10 @@ import { getData } from "./js/utils/getData.js";
 // init switchers
 import "./js/switchers/switchView.js";
 import "./js/switchers/switchForm.js";
+
+// init burgermenu
+import "./js/initBurgerMenu.js";
+
 import { initiateBasicForm } from "./js/simpleSearch.js";
 import { renderEmployees } from "./js/employees/renderEmployees.js";
 
