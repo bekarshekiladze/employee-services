@@ -10,7 +10,7 @@ Router.add("/", () => {
 });
 Router.add("/user/:id", (params) => {
   clearRoot();
-  root.innerHTML = `<h1>User ID: ${params.id}</h1>`;
+  root.innerHTML = `<h1>User ID: ${params.id} <a href="/">go back</a></h1>`;
 });
 
 Router.setNotFound(() => {
