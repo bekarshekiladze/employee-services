@@ -1,12 +1,14 @@
 import Router from "./js/Router.js";
-import { Home } from "./js/pages/home.js";
+import { UserPage } from "./js/pages/UserPage.js";
+// import { Home } from "./js/pages/home.js";
 
 const root = document.getElementById("root");
 const clearRoot = () => (root.innerHTML = "");
 
 Router.add("/", () => {
   clearRoot();
-  Home();
+  // Home();
+  UserPage();
 });
 Router.add("/user/:id", (params) => {
   clearRoot();
