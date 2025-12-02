@@ -1,3 +1,5 @@
+import Router from "../Router.js";
+
 export const SideBar = () => {
   const element = document.createElement("aside");
   element.className = "side-menu";
@@ -5,13 +7,13 @@ export const SideBar = () => {
   element.innerHTML = `
           <!-- profile -->
           <div class="side-user-profile">
-            <div class="avatar">
+            <button class="avatar" >
               <img
                 src="/assets/images/avatars/Luffy.webp"
                 alt="Steve Cook"
                 class="img"
               />
-            </div>
+            </button>
             <h4 class="username">Steve Cook</h4>
             <a class="logout-btn">Sign out</a>
           </div>
@@ -35,20 +37,23 @@ export const SideBar = () => {
   const init = () => {
     const burgerBtnContainer = document.querySelector(".burger-menu");
 
+    const avatar = document.querySelector(".side-user-profile");
+
     const burgerBtn = document.querySelector(".burger-btn");
     const sideBar = document.querySelector(".side-menu");
     const backDrop = document.querySelector(".backdrop");
 
+    const toggleMenu = (bool) => {
+      const els = [burgerBtn, sideBar, backDrop];
+      els.forEach((e) => e.classList.toggle("open", bool));
+    };
+
     burgerBtnContainer.addEventListener("click", (e) => {
-      burgerBtn.classList.toggle("open");
-      sideBar.classList.toggle("open");
-      backDrop.classList.toggle("open");
+      toggleMenu();
     });
 
     backDrop.addEventListener("click", (e) => {
-      e.target.classList.toggle("open");
-      sideBar.classList.toggle("open");
-      burgerBtn.classList.toggle("open");
+      toggleMenu();
     });
 
     sideBar.addEventListener("transitionend", () => {
@@ -58,6 +63,13 @@ export const SideBar = () => {
       } else {
         mainElement.style.overflow = "";
       }
+    });
+
+    avatar.addEventListener("click", (e) => {
+      if (e.target.closest(".logout-btn")) return;
+
+      toggleMenu(false);
+      Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
     });
   };
 
