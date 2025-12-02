@@ -3,11 +3,13 @@ export const listTemplate = () => {
 
   tbody.innerHTML = `<tr class="employee">
     <td class="employee-img">
-      <img
-        class="img"
-        src=""
-        alt="Andrew Savage"
-      />
+      <div>
+        <img
+          class="img"
+          src=""
+          alt="Andrew Savage"
+        />
+      </div>
     </td>
     <td class="employee-name">
       <p>Francesco Reed</p>

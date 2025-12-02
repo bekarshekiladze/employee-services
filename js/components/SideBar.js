@@ -7,7 +7,7 @@ export const SideBar = () => {
           <div class="side-user-profile">
             <div class="avatar">
               <img
-                src="/assets/images/avatars/avat6.webp"
+                src="/assets/images/avatars/Luffy.webp"
                 alt="Steve Cook"
                 class="img"
               />
