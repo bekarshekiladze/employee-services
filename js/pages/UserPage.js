@@ -4,13 +4,13 @@ import { SideBar } from "../components/sideBar.js";
 import { UserDetails } from "../components/userDetails/UserDetails.js";
 const root = document.getElementById("root");
 
-export const UserPage = () => {
+export const UserPage = async (userId) => {
   const container = document.createElement("div");
   container.className = "container";
 
   const header = Header();
   const sideBar = SideBar();
-  const userDetails = UserDetails();
+  const userDetails = await UserDetails(userId);
 
   container.append(backdrop);
   container.append(sideBar.element, header.element, userDetails.element);
@@ -18,4 +18,5 @@ export const UserPage = () => {
   root.append(container);
   header.init();
   sideBar.init();
+  userDetails.init();
 };

@@ -3,6 +3,7 @@ import { switchView } from "./switchers/switchView.js";
 import { getData } from "../../utils/getData.js";
 import { renderEmployees } from "./employees/renderEmployees.js";
 import { initiateBasicForm } from "./simpleSearch.js";
+import { cardClickHandler } from "./employees/cardClickHandler.js";
 
 export const Main = () => {
   const element = document.createElement("main");
@@ -217,6 +218,7 @@ export const Main = () => {
     initiateBasicForm(employees);
     switchForm();
     switchView();
+    element.addEventListener("click", cardClickHandler);
   };
   return { element, init };
 };

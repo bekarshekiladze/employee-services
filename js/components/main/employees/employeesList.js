@@ -7,17 +7,20 @@ export const renderEmployeesList = (employees) => {
 
   try {
     employees.forEach((employee) => {
-      const clone = listTemplate();
-      clone.querySelector(".employee-img .img").src = employee.user_avatar;
-      clone.querySelector(".employee-img .img").alt = employee.first_name;
-      clone.querySelector(
+      const card = listTemplate();
+
+      card.dataset.id = employee._id;
+
+      card.querySelector(".employee-img .img").src = employee.user_avatar;
+      card.querySelector(".employee-img .img").alt = employee.first_name;
+      card.querySelector(
         ".employee-name"
       ).textContent = `${employee.first_name} ${employee.last_name}`;
-      clone.querySelector(".employee-department").textContent =
+      card.querySelector(".employee-department").textContent =
         employee.department;
-      clone.querySelector(".employee-room").textContent = employee.room;
+      card.querySelector(".employee-room").textContent = employee.room;
 
-      fragment.append(clone);
+      fragment.append(card);
     });
 
     list.innerHTML = "";

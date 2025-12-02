@@ -16,7 +16,7 @@ export const Header = () => {
       <div class="header-info">
         <!-- support info -->
         <button type="button" class="support">
-          <img src="./assets/images/icons/info.svg" alt="info" />
+          <img src="/assets/images/icons/info.svg" alt="info" />
           <span>support</span>
         </button>
         <!-- user profile -->
@@ -34,7 +34,7 @@ export const Header = () => {
             </div>
           </a>
           <button class="logout-btn">
-            <img src="./assets/images/icons/power.svg" alt="logout button" />
+            <img src="/assets/images/icons/power.svg" alt="logout button" />
           </button>
         </div>
       </div>
