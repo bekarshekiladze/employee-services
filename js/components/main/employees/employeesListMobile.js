@@ -7,16 +7,18 @@ export const renderEmployeesListMobile = (employees) => {
 
   try {
     employees.forEach((employee) => {
-      const clone = mobileListTemplate();
+      const card = mobileListTemplate();
 
-      clone.querySelector(".employee .img").src = employee.user_avatar;
-      clone.querySelector(".employee .img").alt = employee.first_name;
-      clone.querySelector(
+      card.dataset.id = employee._id;
+
+      card.querySelector(".employee .img").src = employee.user_avatar;
+      card.querySelector(".employee .img").alt = employee.first_name;
+      card.querySelector(
         ".username"
       ).textContent = `${employee.first_name} ${employee.last_name}`;
-      clone.querySelector(".department-name").textContent = employee.department;
+      card.querySelector(".department-name").textContent = employee.department;
 
-      fragment.append(clone);
+      fragment.append(card);
     });
 
     countEl.textContent = employees.length;
