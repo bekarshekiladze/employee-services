@@ -731,15 +731,15 @@ Search Section
   margin-top: 0.75rem;
 }
 
-.input-group {
+.advanced-search .input-group {
   display: grid;
   gap: 0.5rem;
 }
-.group-name {
+.advanced-search .group-name {
   font-size: 1.25rem;
   font-weight: 600;
 }
-.form-group {
+.advanced-search .form-group {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 0.25rem;
