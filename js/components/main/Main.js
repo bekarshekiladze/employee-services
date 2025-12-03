@@ -37,30 +37,35 @@ export const Main = () => {
                     <button class="simple-search-submit">search</button>
                   </div>
                 </form>
+
+
+
+
+                
                 <!-- advanced form -->
                 <form action="404.html" class="advanced-search">
                   <!-- input group -->
                   <div class="input-group">
                     <p class="group-name">Name</p>
-                    <input type="text" placeholder="john Smith" />
+                    <input name=name type="text" placeholder="john Smith" />
                   </div>
 
                   <!-- input group -->
                   <div class="input-group">
                     <p class="group-name">Email</p>
-                    <input type="email" placeholder="john.smith@leverx.com" />
+                    <input name=email type="email" placeholder="john.smith@leverx.com" />
                   </div>
 
                   <div class="form-group">
                     <!-- input group -->
                     <div class="input-group">
                       <p class="group-name">Phone</p>
-                      <input type="phone" placeholder="john.smith@leverx.com" />
+                      <input name="phone" type="phone" placeholder="Phone number" />
                     </div>
                     <!-- input group -->
                     <div class="input-group">
                       <p class="group-name">Skype</p>
-                      <input type="text" placeholder="john.smith@leverx.com" />
+                      <input name="skype" type="text" placeholder="SkypeID" />
                     </div>
                   </div>
 
@@ -68,26 +73,32 @@ export const Main = () => {
                     <!-- input group -->
                     <div class="input-group">
                       <p class="group-name">Building</p>
-                      <select name="" id="">
+                      <select name="building" id="">
                         <option value="any">Any</option>
                       </select>
                     </div>
                     <!-- input group -->
                     <div class="input-group">
                       <p class="group-name">Room</p>
-                      <input type="text" placeholder="303.1" />
+                      <input name="room" type="text" placeholder="303.1" />
                     </div>
                   </div>
 
                   <!-- input group -->
                   <div class="input-group">
                     <p class="group-name">Department</p>
-                    <select name="" id="">
+                    <select name="department" id="">
                       <option value="any">Any</option>
                     </select>
                   </div>
                   <button class="advanced-search-submit">search</button>
                 </form>
+
+
+
+
+
+                
               </aside>
               <!-- Employees section -->
               <section class="employees-section">

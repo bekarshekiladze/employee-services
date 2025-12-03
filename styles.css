@@ -706,6 +706,45 @@ Search Section
   gap: 1.5rem;
 }
 
+.advanced-search input,
+.advanced-search select,
+.advanced-search-submit {
+  display: inline-block;
+  height: 3.125rem;
+  width: 100%;
+  outline: none;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  border: 1px solid rgba(11, 2, 88, 0.25);
+}
+
+.advanced-search select,
+.advanced-search input {
+  padding: 0 1.2rem;
+}
+.advanced-search-submit {
+  color: var(--clr-light-grey);
+  background: var(--clr-blue);
+  text-transform: uppercase;
+  border: none;
+  margin-top: 0.75rem;
+}
+
+.input-group {
+  display: grid;
+  gap: 0.5rem;
+}
+.group-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.form-group {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.25rem;
+}
+
 /* toggle forms action */
 .advanced-search {
   display: none;
@@ -1208,8 +1247,7 @@ Mobile view content
   line-height: 4rem;
   text-align: center;
 }
-.mobile-content .employees-list {
-}
+
 /* single employee */
 .mobile-content .employee {
   background: white;
