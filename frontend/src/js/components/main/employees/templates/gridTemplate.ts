@@ -4,11 +4,13 @@ export const gridTemplate = () => {
   div.innerHTML = `<article class="employee">
     <!-- avatar -->
     <div class="avatar">
-      <img
-        class="img"
-        src="./assets/images/avatars/avat1.webp"
-        alt="francesco reed"
-      />
+      <div class=avatar-img-wrapper>
+        <img
+          class="img"
+          src="./assets/images/avatars/avat1.webp"
+          alt="francesco reed"
+        />
+      </div>
       <h3 class="name">Francesco Reed</h3>
     </div>
     <!-- info -->

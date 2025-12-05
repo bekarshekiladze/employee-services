@@ -18,6 +18,14 @@ export const renderEmployeesListMobile = (employees: Employee[]) => {
 
       card.dataset.id = employee._id;
 
+      const imgElementWrapper = card.querySelector(
+        ".employee-img-wrapper"
+      ) as HTMLElement;
+      if (employee.isRemoteWork && imgElementWrapper)
+        imgElementWrapper.classList.add("remote");
+      console.log(imgElementWrapper);
+      
+
       const imgElement = card.querySelector(
         ".employee .img"
       ) as HTMLImageElement;

@@ -6,9 +6,14 @@ export const renderEmployeesList = (employees) => {
     try {
         employees.forEach((employee) => {
             const card = listTemplate();
+            if (employee.isRemoteWork)
+                card.classList.add("remote");
             if (!card)
                 return;
             card.dataset.id = employee._id;
+            const imgContainer = card.querySelector(".employee-img");
+            if (imgContainer && employee.isRemoteWork)
+                imgContainer.classList.add("remote");
             const imgElement = card.querySelector(".employee-img .img");
             if (imgElement) {
                 imgElement.src = employee.user_avatar;

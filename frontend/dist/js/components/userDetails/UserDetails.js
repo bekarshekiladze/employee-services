@@ -1,9 +1,9 @@
-// @ts-ignore
 import { formatDate } from "../../utils/formatDate.js";
-// @ts-ignore
 import { getUser } from "../../utils/getUser.js";
 export const UserDetails = async (id) => {
     const user = await getUser(id);
+    if (!user)
+        throw new Error("User not found.");
     const { building, room, phone, citizenship, cnumber, date_birth, department, desk_number, email, first_name, last_name, first_native_name, last_native_name, middle_native_name, skype, user_avatar, visa: [{ issuing_country, start_date, end_date, type }], } = user;
     const element = document.createElement("main");
     element.className = "main user-details";

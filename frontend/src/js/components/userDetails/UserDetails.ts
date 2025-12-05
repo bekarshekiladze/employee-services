@@ -1,10 +1,9 @@
-// @ts-ignore
 import { formatDate } from "../../utils/formatDate.js";
-// @ts-ignore
 import { getUser } from "../../utils/getUser.js";
 
 export const UserDetails = async (id: string) => {
   const user = await getUser(id);
+  if (!user) throw new Error("User not found.");
   const {
     building,
     room,

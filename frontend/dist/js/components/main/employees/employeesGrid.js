@@ -22,6 +22,9 @@ export const renderEmployeesGrid = (employees) => {
             if (!card)
                 return;
             card.dataset.id = employee._id;
+            const avatarImgContainer = card.querySelector(".avatar-img-wrapper");
+            if (employee.isRemoteWork && avatarImgContainer)
+                avatarImgContainer.classList.add("remote");
             const avatarImg = card.querySelector(".avatar .img");
             if (avatarImg) {
                 avatarImg.src = employee.user_avatar;

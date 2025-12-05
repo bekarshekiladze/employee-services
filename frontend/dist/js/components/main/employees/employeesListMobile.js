@@ -12,6 +12,10 @@ export const renderEmployeesListMobile = (employees) => {
             if (!card)
                 return;
             card.dataset.id = employee._id;
+            const imgElementWrapper = card.querySelector(".employee-img-wrapper");
+            if (employee.isRemoteWork && imgElementWrapper)
+                imgElementWrapper.classList.add("remote");
+            console.log(imgElementWrapper);
             const imgElement = card.querySelector(".employee .img");
             const usernameElement = card.querySelector(".username");
             const departmentElement = card.querySelector(".department-name");

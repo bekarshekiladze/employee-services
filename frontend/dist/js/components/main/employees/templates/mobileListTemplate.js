@@ -2,11 +2,13 @@ export const mobileListTemplate = () => {
     const div = document.createElement("div");
     div.innerHTML = `<article class="employee">
     <div class="avatar">
-      <img
-        class="img"
-        src=""
-        alt="Francesco Reed"
-      />
+      <div class="employee-img-wrapper">
+        <img
+          class="img"
+          src=""
+          alt="Francesco Reed"
+        />
+      </div>
       <h3 class="username">Francesco Reed</h3>
     </div>
     <div class="department">

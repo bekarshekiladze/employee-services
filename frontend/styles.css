@@ -935,6 +935,7 @@ Not Found Element
 .employee-grid .employee .avatar .name {
   font-size: 1.75rem;
 }
+
 .avatar-img-wrapper {
   position: relative;
 }
@@ -1270,6 +1271,29 @@ Mobile view content
   padding: 1rem 1rem 0.5rem 1rem;
   box-shadow: var(--box-shadow-underline);
 }
+
+.employee-img-wrapper {
+  position: relative;
+}
+
+.mobile-content .employee-img-wrapper.remote::after {
+  content: "";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-image: url(./assets/images/icons/home.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+
+  left: 0rem;
+  bottom: 0rem;
+  transform: translate(-25%, 25%);
+
+  border-radius: 50%;
+  outline: 3px solid white;
+  background-color: var(--clr-purple);
+}
+
 .mobile-content .avatar .img {
   width: 3.125rem;
   height: 3.125rem;

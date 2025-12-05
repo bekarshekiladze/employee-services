@@ -10,9 +10,17 @@ export const renderEmployeesList = (employees: Employee[]) => {
     employees.forEach((employee) => {
       const card = listTemplate() as HTMLElement;
 
+      if (employee.isRemoteWork) card.classList.add("remote");
+
       if (!card) return;
 
       card.dataset.id = employee._id;
+
+      const imgContainer = card.querySelector(
+        ".employee-img"
+      ) as HTMLImageElement;
+      if (imgContainer && employee.isRemoteWork)
+        imgContainer.classList.add("remote");
 
       const imgElement = card.querySelector(
         ".employee-img .img"
