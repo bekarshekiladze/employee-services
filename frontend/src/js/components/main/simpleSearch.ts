@@ -1,13 +1,17 @@
+import { Employee } from "../../../types/employee.js";
+// @ts-ignore
 import { renderEmployees } from "./employees/renderEmployees.js";
 
-export const initiateBasicForm = (employees) => {
+export const initiateBasicForm = (employees: Employee[]) => {
   const basicForm = document.querySelector(".simple-search");
+
+  if (!basicForm) return;
 
   basicForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const keyword = basicForm
-      .querySelector(".simple-search-input")
-      .value.trim();
+    const inputElement = basicForm.querySelector(".simple-search-input");
+    if (!inputElement) return;
+    const keyword = (inputElement as HTMLInputElement).value.trim();
 
     const filteredEmployees = employees.filter((employee) => {
       const { _id: id, first_name: firstName, last_name: lastName } = employee;

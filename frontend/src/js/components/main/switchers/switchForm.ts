@@ -5,12 +5,14 @@ export const switchForm = () => {
     ".search-section .advanced-search"
   );
 
+  if (!searchPanel || !basicForm || !advancedForm) return;
+
   searchPanel.addEventListener("click", (event) => {
-    const tab = event.target.closest(".search-tab");
+    const tab = (event.target as Element).closest(".search-tab");
 
     if (!tab) return;
 
-    const tabs = event.currentTarget.querySelectorAll(".search-tab");
+    const tabs = (event.currentTarget as Element).querySelectorAll(".search-tab");
 
     tabs.forEach((t) => t.classList.remove("active"));
     tab.classList.add("active");

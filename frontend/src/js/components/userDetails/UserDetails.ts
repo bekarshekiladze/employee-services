@@ -1,7 +1,9 @@
+// @ts-ignore
 import { formatDate } from "../../utils/formatDate.js";
+// @ts-ignore
 import { getUser } from "../../utils/getUser.js";
 
-export const UserDetails = async (id) => {
+export const UserDetails = async (id: string) => {
   const user = await getUser(id);
   const {
     building,
@@ -22,7 +24,6 @@ export const UserDetails = async (id) => {
     user_avatar,
     visa: [{ issuing_country, start_date, end_date, type }],
   } = user;
-  console.log(user);
 
   const element = document.createElement("main");
   element.className = "main user-details";

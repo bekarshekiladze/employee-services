@@ -1,4 +1,4 @@
-export const notFoundTemplate = (employee) => {
+export const notFoundTemplate = () => {
   const div = document.createElement("div");
 
   div.innerHTML = `<div class="nothing-found">

@@ -3,11 +3,15 @@ export const switchView = () => {
   const employeesGrid = document.querySelector(".employee-grid");
   const employeesList = document.querySelector(".employees-list");
 
+  if (!togglePanel || !employeesGrid || !employeesList) return;
+
   togglePanel.addEventListener("click", (event) => {
-    const btn = event.target.closest(".view-toggle");
+    const btn = (event.target as Element).closest(".view-toggle");
     if (!btn) return;
 
-    const btns = event.currentTarget.querySelectorAll(".view-toggle");
+    const btns = event.currentTarget
+      ? (event.currentTarget as Element).querySelectorAll(".view-toggle")
+      : [];
 
     btns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");

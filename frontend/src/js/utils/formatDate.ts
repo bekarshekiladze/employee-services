@@ -1,4 +1,6 @@
-export const formatDate = (input) => {
+export const formatDate = (
+  input: number | { day: number; month: number; year: number }
+) => {
   let date;
 
   if (typeof input === "number") {

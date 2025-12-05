@@ -1,8 +1,5 @@
-// @ts-ignore
 import Router from "./js/Router.js";
-// @ts-ignore
-import { Home } from "./js/pages/home.js";
-// @ts-ignore
+import { Home } from "./js/pages/Home.js";
 import { UserPage } from "./js/pages/UserPage.js";
 
 const root = document.getElementById("root");
@@ -16,7 +13,7 @@ Router.add("/", () => {
   clearRoot();
   Home();
 });
-Router.add("/user/:id", (params: { id: string }) => {
+Router.add("/user/:id", (params) => {
   clearRoot();
   // root.innerHTML = `<h1>User ID: ${params.id} <a href="/">go back</a></h1>`;
   UserPage(params.id);

@@ -1,10 +1,10 @@
-import { backdrop } from "../components/backDrop.js";
-import { Header } from "../components/header/header.js";
-import { SideBar } from "../components/sideBar.js";
+import { backdrop } from "../components/backdrop.js";
+import { Header } from "../components/header/Header.js";
+import { SideBar } from "../components/SideBar.js";
 import { UserDetails } from "../components/userDetails/UserDetails.js";
 const root = document.getElementById("root");
 
-export const UserPage = async (userId) => {
+export const UserPage = async (userId: string) => {
   const container = document.createElement("div");
   container.className = "container";
 
@@ -15,7 +15,7 @@ export const UserPage = async (userId) => {
   container.append(backdrop);
   container.append(sideBar.element, header.element, userDetails.element);
 
-  root.append(container);
+  if (root) root.append(container);
   header.init();
   sideBar.init();
   userDetails.init();

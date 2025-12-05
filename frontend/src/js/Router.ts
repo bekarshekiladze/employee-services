@@ -1,4 +1,22 @@
-const Router = {
+type RouteParams = Record<string, string>;
+type RouteHandler = (() => void) | ((params: RouteParams) => void);
+type Route = {
+  path: string;
+  handler: RouteHandler;
+};
+
+interface RouterType {
+  routes: Route[];
+  notFound: (() => void) | null;
+  add(path: string, handler: RouteHandler): RouterType;
+  setNotFound(handler: () => void): void;
+  navigate(path: string): void;
+  matchRoute(routePath: string, currentPath: string): RouteParams | null;
+  resolve(): void;
+  init(): void;
+}
+
+const Router: RouterType = {
   routes: [],
   notFound: null,
   add: function (path, handler) {
@@ -20,7 +38,7 @@ const Router = {
 
     if (routeParts.length !== urlParts.length) return null;
 
-    const params = {};
+    const params: RouteParams = {};
 
     for (let i = 0; i < routeParts.length; i += 1) {
       if (routeParts[i].startsWith(":")) {
@@ -52,7 +70,9 @@ const Router = {
   },
   init: function () {
     document.addEventListener("click", (e) => {
-      const a = e.target.closest("a");
+      const a = (e.target as HTMLElement).closest(
+        "a"
+      ) as HTMLAnchorElement | null;
       if (!a) return;
 
       const href = a.getAttribute("href");

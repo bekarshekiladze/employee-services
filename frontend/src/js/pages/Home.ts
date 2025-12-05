@@ -1,7 +1,7 @@
-import { backdrop } from "../components/backDrop.js";
-import { Header } from "../components/header/header.js";
+import { backdrop } from "../components/backdrop.js";
+import { Header } from "../components/header/Header.js";
 import { Main } from "../components/main/Main.js";
-import { SideBar } from "../components/sideBar.js";
+import { SideBar } from "../components/SideBar.js";
 const root = document.getElementById("root");
 
 export const Home = () => {
@@ -17,7 +17,7 @@ export const Home = () => {
   container.append(header.element);
   container.append(main.element);
 
-  root.append(container);
+  if (root) root.append(container);
   header.init();
   sideBar.init();
   main.init();

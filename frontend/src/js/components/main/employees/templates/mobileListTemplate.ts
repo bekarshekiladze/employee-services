@@ -1,4 +1,4 @@
-export const mobileListTemplate = (employee) => {
+export const mobileListTemplate = () => {
   const div = document.createElement("div");
 
   div.innerHTML = `<article class="employee">

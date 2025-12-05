@@ -43,34 +43,37 @@ export const SideBar = () => {
     const sideBar = document.querySelector(".side-menu");
     const backDrop = document.querySelector(".backdrop");
 
-    const toggleMenu = (bool) => {
+    const toggleMenu = (bool?: boolean) => {
       const els = [burgerBtn, sideBar, backDrop];
-      els.forEach((e) => e.classList.toggle("open", bool));
+      els.forEach((e) => e?.classList.toggle("open", bool));
     };
 
-    burgerBtnContainer.addEventListener("click", (e) => {
+    burgerBtnContainer?.addEventListener("click", (e) => {
       toggleMenu();
     });
 
-    backDrop.addEventListener("click", (e) => {
-      toggleMenu();
-    });
+    if (backDrop)
+      backDrop.addEventListener("click", (e) => {
+        toggleMenu();
+      });
 
-    sideBar.addEventListener("transitionend", () => {
-      const mainElement = document.querySelector(".main");
-      if (sideBar.classList.contains("open")) {
-        mainElement.style.overflow = "hidden";
-      } else {
-        mainElement.style.overflow = "";
-      }
-    });
+    if (sideBar)
+      sideBar.addEventListener("transitionend", () => {
+        const mainElement = document.querySelector(".main") as HTMLElement;
+        if (sideBar.classList.contains("open")) {
+          if (mainElement) mainElement.style.overflow = "hidden";
+        } else {
+          mainElement.style.overflow = "";
+        }
+      });
 
-    avatar.addEventListener("click", (e) => {
-      if (e.target.closest(".logout-btn")) return;
+    if (avatar)
+      avatar.addEventListener("click", (e) => {
+        if ((e.target as Element)?.closest(".logout-btn")) return;
 
-      toggleMenu(false);
-      Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
-    });
+        toggleMenu(false);
+        Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
+      });
   };
 
   return { element, init };

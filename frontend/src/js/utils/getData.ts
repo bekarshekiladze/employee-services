@@ -1,4 +1,4 @@
-export const getData = async (url) => {
+export const getData = async (url: string) => {
   try {
     const response = await fetch(url);
     if (!response.ok)
