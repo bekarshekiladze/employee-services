@@ -1,21 +1,14 @@
 import Router from "./js/Router.js";
 import { Home } from "./js/pages/Home.js";
+import { LogIn } from "./js/pages/LogIn.js";
 import { UserPage } from "./js/pages/UserPage.js";
+import { clearRoot } from "./js/utils/clearRoot.js";
 const root = document.getElementById("root");
-const clearRoot = () => {
-    if (root) {
-        root.innerHTML = "";
-    }
-};
-Router.add("/", () => {
-    clearRoot();
-    Home();
-});
+Router.add("/", Home, true);
 Router.add("/user/:id", (params) => {
-    clearRoot();
-    // root.innerHTML = `<h1>User ID: ${params.id} <a href="/">go back</a></h1>`;
     UserPage(params.id);
-});
+}, false);
+Router.add("/login", LogIn, false);
 Router.setNotFound(() => {
     clearRoot();
     if (root)

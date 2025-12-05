@@ -1,8 +1,10 @@
+import { isAuth } from "./auth/auth.js";
 const Router = {
     routes: [],
+    isAuthenticated: isAuth(),
     notFound: null,
-    add: function (path, handler) {
-        this.routes.push({ path, handler });
+    add: function (path, handler, protectedRoute) {
+        this.routes.push({ path, handler, protectedRoute });
         return this;
     },
     setNotFound: function (handler) {
@@ -39,6 +41,10 @@ const Router = {
         for (const route of this.routes) {
             const params = this.matchRoute(route.path, path);
             if (params !== null) {
+                if (route.protectedRoute && !isAuth()) {
+                    this.navigate("/login");
+                    return;
+                }
                 route.handler(params);
                 return;
             }

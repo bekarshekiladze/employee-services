@@ -1,14 +1,18 @@
+import { isAuth } from "./auth/auth.js";
+
 type RouteParams = Record<string, string>;
 type RouteHandler = (() => void) | ((params: RouteParams) => void);
 type Route = {
   path: string;
   handler: RouteHandler;
+  protectedRoute: boolean;
 };
 
 interface RouterType {
   routes: Route[];
+  isAuthenticated: boolean;
   notFound: (() => void) | null;
-  add(path: string, handler: RouteHandler): RouterType;
+  add(path: string, handler: RouteHandler, protectedRoute: boolean): RouterType;
   setNotFound(handler: () => void): void;
   navigate(path: string): void;
   matchRoute(routePath: string, currentPath: string): RouteParams | null;
@@ -18,9 +22,10 @@ interface RouterType {
 
 const Router: RouterType = {
   routes: [],
+  isAuthenticated: isAuth(),
   notFound: null,
-  add: function (path, handler) {
-    this.routes.push({ path, handler });
+  add: function (path, handler, protectedRoute) {
+    this.routes.push({ path, handler, protectedRoute });
     return this;
   },
   setNotFound: function (handler) {
@@ -61,6 +66,11 @@ const Router: RouterType = {
       const params = this.matchRoute(route.path, path);
 
       if (params !== null) {
+        if (route.protectedRoute && !isAuth()) {
+          this.navigate("/login");
+          return;
+        }
+
         route.handler(params);
         return;
       }

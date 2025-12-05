@@ -2,6 +2,7 @@ import { backdrop } from "../components/backdrop.js";
 import { Header } from "../components/header/Header.js";
 import { Main } from "../components/main/Main.js";
 import { SideBar } from "../components/SideBar.js";
+import { clearRoot } from "../utils/clearRoot.js";
 const root = document.getElementById("root");
 
 export const Home = () => {
@@ -17,6 +18,7 @@ export const Home = () => {
   container.append(header.element);
   container.append(main.element);
 
+  clearRoot();
   if (root) root.append(container);
   header.init();
   sideBar.init();
