@@ -1,3 +1,4 @@
+import { logOut } from "../../auth/auth.js";
 export const Header = () => {
     const element = document.createElement("header");
     element.className = "header";
@@ -45,7 +46,9 @@ export const Header = () => {
         </button>
       </div>
     </div>`;
-    const init = () => { };
+    const init = () => {
+        element.querySelector(".logout-btn")?.addEventListener("click", logOut);
+    };
     return { element, init };
 };
 //# sourceMappingURL=Header.js.map

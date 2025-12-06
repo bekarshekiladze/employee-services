@@ -36,13 +36,12 @@ export const LoginComponent = () => {
             e.preventDefault();
             const username = user?.value;
             const password = secret?.value;
-            console.log(rememberMe.checked);
             const response = await fetch(SIGNIN_URL, {
                 method: "POST",
                 body: JSON.stringify({ username, password }),
             });
             if (response.ok) {
-                logIn();
+                logIn(rememberMe.checked);
                 Router.navigate("/");
             }
             else {

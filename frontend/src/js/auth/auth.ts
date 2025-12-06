@@ -1,3 +1,5 @@
+import Router from "../Router.js";
+
 export const isAuth = () => {
   return (
     sessionStorage.getItem("auth") === "true" ||
@@ -14,4 +16,5 @@ export const logIn = (isSaved: boolean = false) => {
 export const logOut = () => {
   localStorage.removeItem("auth");
   sessionStorage.removeItem("auth");
+  Router.resolve();
 };
