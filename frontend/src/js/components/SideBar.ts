@@ -49,9 +49,16 @@ export const SideBar = () => {
     const sideBar = document.querySelector(".side-menu");
     const backDrop = document.querySelector(".backdrop");
 
+    let menuOpen = false;
+
     const toggleMenu = (bool?: boolean) => {
+      menuOpen = bool !== undefined ? menuOpen : !menuOpen;
+
       const els = [burgerBtn, sideBar, backDrop];
-      els.forEach((e) => e?.classList.toggle("open", bool));
+      for (const e of els) {
+        if (!e) continue;
+        e.classList.toggle("open", menuOpen);
+      }
     };
 
     burgerBtnContainer?.addEventListener("click", (e) => {
@@ -78,7 +85,9 @@ export const SideBar = () => {
         if ((e.target as Element)?.closest(".logout-btn")) return;
 
         toggleMenu(false);
-        Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
+        requestAnimationFrame(() => {
+          Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
+        });
       });
   };
 
