@@ -1,4 +1,4 @@
-import { Employee } from "../../../../types/employee.js";
+import { Employee } from "../../../types/employee.js";
 import { listTemplate } from "./templates/listTemplate.js";
 
 export const renderEmployeesList = (employees: Employee[]) => {

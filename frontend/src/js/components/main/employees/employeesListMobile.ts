@@ -1,4 +1,4 @@
-import { Employee } from "../../../../types/employee.js";
+import { Employee } from "../../../types/employee.js";
 import { mobileListTemplate } from "./templates/mobileListTemplate.js";
 
 export const renderEmployeesListMobile = (employees: Employee[]) => {
@@ -23,8 +23,6 @@ export const renderEmployeesListMobile = (employees: Employee[]) => {
       ) as HTMLElement;
       if (employee.isRemoteWork && imgElementWrapper)
         imgElementWrapper.classList.add("remote");
-      console.log(imgElementWrapper);
-      
 
       const imgElement = card.querySelector(
         ".employee .img"

@@ -1,4 +1,4 @@
-import { Employee } from "../../../../types/employee.js";
+import { Employee } from "../../../types/employee.js";
 import { renderEmployeesGrid } from "./employeesGrid.js";
 import { renderEmployeesList } from "./employeesList.js";
 import { renderEmployeesListMobile } from "./employeesListMobile.js";

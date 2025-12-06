@@ -1,4 +1,4 @@
-import { Employee } from "../../../types/employee.js";
+import { Employee } from "../../types/employee.js";
 // @ts-ignore
 import { renderEmployees } from "./employees/renderEmployees.js";
 

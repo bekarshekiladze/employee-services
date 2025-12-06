@@ -1,4 +1,4 @@
-import { Employee } from "../../../../types/employee.js";
+import { Employee } from "../../../types/employee.js";
 import { notFoundCreator } from "./notFound.js";
 import { gridTemplate } from "./templates/gridTemplate.js";
 

@@ -1,4 +1,4 @@
-import { Employee } from "../../types/employee.js";
+import { Employee } from "../types/employee.js";
 import { getData } from "./getData.js";
 
 export const getUser = async (id: string) => {
