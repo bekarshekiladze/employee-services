@@ -15,7 +15,7 @@ Router.add(
   false
 );
 
-Router.add("/login", LogIn, false);
+Router.add("/sign-in", LogIn, false);
 
 Router.setNotFound(() => {
   clearRoot();

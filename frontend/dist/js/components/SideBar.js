@@ -1,3 +1,4 @@
+import { logOut } from "../auth/auth.js";
 import Router from "../Router.js";
 export const SideBar = () => {
     const element = document.createElement("aside");
@@ -33,6 +34,10 @@ export const SideBar = () => {
           </div>
         `;
     const init = () => {
+        element.querySelector(".logout-btn")?.addEventListener("click", () => {
+            logOut();
+            Router.resolve();
+        });
         const burgerBtnContainer = document.querySelector(".burger-menu");
         const avatar = document.querySelector(".side-user-profile");
         const burgerBtn = document.querySelector(".burger-btn");

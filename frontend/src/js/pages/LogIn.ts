@@ -11,5 +11,6 @@ export const LogIn = () => {
 
     clearRoot();
     root.append(logIn.element);
+    logIn.init();
   }
 };

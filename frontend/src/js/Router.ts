@@ -67,7 +67,7 @@ const Router: RouterType = {
 
       if (params !== null) {
         if (route.protectedRoute && !isAuth()) {
-          this.navigate("/login");
+          this.navigate("/sign-in");
           return;
         }
 

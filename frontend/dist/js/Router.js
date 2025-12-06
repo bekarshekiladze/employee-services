@@ -42,7 +42,7 @@ const Router = {
             const params = this.matchRoute(route.path, path);
             if (params !== null) {
                 if (route.protectedRoute && !isAuth()) {
-                    this.navigate("/login");
+                    this.navigate("/sign-in");
                     return;
                 }
                 route.handler(params);

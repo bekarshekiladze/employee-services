@@ -3,15 +3,13 @@ const fs = require("fs");
 const bcrypt = require("bcrypt");
 const { log } = require("console");
 
-const PORT = 80;
+const PORT = 3000;
 
-// Helper: read users
 function getUsers() {
   const data = fs.readFileSync("./users.json");
   return JSON.parse(data);
 }
 
-// Helper: parse JSON POST body
 function parseBody(req) {
   return new Promise((resolve, reject) => {
     let body = "";
@@ -27,11 +25,9 @@ function parseBody(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  // Enable CORS + JSON
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Access-control-Allow-Origin", "*");
 
-  // GET /users
   if (req.method === "GET" && req.url === "/users") {
     const users = getUsers().map((u) => ({
       id: u.id,
@@ -72,7 +68,13 @@ const server = http.createServer(async (req, res) => {
       const { username, password } = body;
 
       const users = getUsers();
+
       const user = users.find((u) => u.username === username);
+
+      console.log();
+      console.log(username, password);
+      console.log();
+      console.log(user);
 
       if (!user) {
         res.statusCode = 401;

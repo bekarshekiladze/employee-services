@@ -1725,6 +1725,12 @@ Login
   display: flex;
   flex-direction: column;
   gap: 3rem;
+
+  box-shadow: var(--box-shadow-1);
+}
+
+.login-title {
+  color: var(--clr-blue);
 }
 
 .login-card .inputs {
@@ -1759,13 +1765,20 @@ Login
   border-radius: 0.5rem;
   font-size: 1.1rem;
 
-  margin-top: 2rem
+  margin-top: 2rem;
 }
 
 .login-card .register .blue-text {
   color: var(--clr-blue);
 }
 
-.login-card .error{
+.login-card .error {
   display: none;
+}
+
+.login-card .save-user {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
 }

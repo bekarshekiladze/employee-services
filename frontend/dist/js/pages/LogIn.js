@@ -7,6 +7,7 @@ export const LogIn = () => {
         const logIn = LoginComponent();
         clearRoot();
         root.append(logIn.element);
+        logIn.init();
     }
 };
 //# sourceMappingURL=LogIn.js.map

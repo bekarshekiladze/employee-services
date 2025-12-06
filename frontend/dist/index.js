@@ -8,7 +8,7 @@ Router.add("/", Home, true);
 Router.add("/user/:id", (params) => {
     UserPage(params.id);
 }, false);
-Router.add("/login", LogIn, false);
+Router.add("/sign-in", LogIn, false);
 Router.setNotFound(() => {
     clearRoot();
     if (root)
