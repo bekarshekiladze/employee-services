@@ -1,5 +1,7 @@
 import { logOut } from "../auth/auth.js";
 import Router from "../Router.js";
+import { addListener } from "../utils/eventListenerCleaner.js";
+import { backdrop } from "./backdrop.js";
 export const SideBar = () => {
     const element = document.createElement("aside");
     element.className = "side-menu";
@@ -34,7 +36,8 @@ export const SideBar = () => {
           </div>
         `;
     const init = () => {
-        element.querySelector(".logout-btn")?.addEventListener("click", () => {
+        const logoutBtn = element.querySelector(".logout-btn");
+        addListener(logoutBtn, "click", () => {
             logOut();
             Router.resolve();
         });
@@ -50,19 +53,19 @@ export const SideBar = () => {
             for (const e of els) {
                 if (!e)
                     continue;
-                console.log(e);
                 e.classList.toggle("open", menuOpen);
             }
         };
-        burgerBtnContainer?.addEventListener("click", (e) => {
-            toggleMenu();
-        });
+        if (burgerBtnContainer)
+            addListener(burgerBtnContainer, "click", (e) => {
+                toggleMenu();
+            });
         if (backDrop)
-            backDrop.addEventListener("click", (e) => {
+            addListener(backdrop, "click", (e) => {
                 toggleMenu();
             });
         if (sideBar)
-            sideBar.addEventListener("transitionend", () => {
+            addListener(sideBar, "transitionend", () => {
                 const mainElement = document.querySelector(".main");
                 if (sideBar.classList.contains("open")) {
                     if (mainElement)
@@ -73,7 +76,7 @@ export const SideBar = () => {
                 }
             });
         if (avatar)
-            avatar.addEventListener("click", (e) => {
+            addListener(avatar, "click", (e) => {
                 if (e.target?.closest(".logout-btn"))
                     return;
                 toggleMenu(false);

@@ -1,11 +1,15 @@
+import { addListener } from "../../../utils/eventListenerCleaner.js";
+
 export const switchView = () => {
-  const togglePanel = document.querySelector(".employees-section .view-type");
+  const togglePanel = document.querySelector(
+    ".employees-section .view-type"
+  ) as HTMLElement;
   const employeesGrid = document.querySelector(".employee-grid");
   const employeesList = document.querySelector(".employees-list");
 
   if (!togglePanel || !employeesGrid || !employeesList) return;
 
-  togglePanel.addEventListener("click", (event) => {
+  addListener(togglePanel, "click", (event) => {
     const btn = (event.target as Element).closest(".view-toggle");
     if (!btn) return;
 

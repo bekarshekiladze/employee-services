@@ -1,13 +1,14 @@
 import { Employee } from "../../types/employee.js";
+import { addListener } from "../../utils/eventListenerCleaner.js";
 // @ts-ignore
 import { renderEmployees } from "./employees/renderEmployees.js";
 
 export const initiateBasicForm = (employees: Employee[]) => {
-  const basicForm = document.querySelector(".simple-search");
+  const basicForm = document.querySelector(".simple-search") as HTMLFormElement;
 
   if (!basicForm) return;
 
-  basicForm.addEventListener("submit", (e) => {
+  addListener(basicForm, "submit", (e) => {
     e.preventDefault();
     const inputElement = basicForm.querySelector(".simple-search-input");
     if (!inputElement) return;

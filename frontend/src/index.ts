@@ -3,7 +3,9 @@ import { Home } from "./js/pages/Home.js";
 import { LogIn } from "./js/pages/LogIn.js";
 import { UserPage } from "./js/pages/UserPage.js";
 import { clearRoot } from "./js/utils/clearRoot.js";
+import { removeAllListeners } from "./js/utils/eventListenerCleaner.js";
 
+removeAllListeners();
 const root = document.getElementById("root");
 
 Router.add("/", Home, true);
@@ -12,7 +14,7 @@ Router.add(
   (params) => {
     UserPage(params.id);
   },
-  false
+  true
 );
 
 Router.add("/sign-in", LogIn, false);

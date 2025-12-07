@@ -1,5 +1,7 @@
 import { logOut } from "../auth/auth.js";
 import Router from "../Router.js";
+import { addListener } from "../utils/eventListenerCleaner.js";
+import { backdrop } from "./backdrop.js";
 
 export const SideBar = () => {
   const element = document.createElement("aside");
@@ -36,18 +38,21 @@ export const SideBar = () => {
         `;
 
   const init = () => {
-    element.querySelector(".logout-btn")?.addEventListener("click", () => {
+    const logoutBtn = element.querySelector(".logout-btn") as HTMLElement;
+    addListener(logoutBtn, "click", () => {
       logOut();
       Router.resolve();
     });
 
-    const burgerBtnContainer = document.querySelector(".burger-menu");
+    const burgerBtnContainer = document.querySelector(
+      ".burger-menu"
+    ) as HTMLElement;
 
-    const avatar = document.querySelector(".side-user-profile");
+    const avatar = document.querySelector(".side-user-profile") as HTMLElement;
 
-    const burgerBtn = document.querySelector(".burger-btn");
-    const sideBar = document.querySelector(".side-menu");
-    const backDrop = document.querySelector(".backdrop");
+    const burgerBtn = document.querySelector(".burger-btn") as HTMLElement;
+    const sideBar = document.querySelector(".side-menu") as HTMLElement;
+    const backDrop = document.querySelector(".backdrop") as HTMLElement;
 
     let menuOpen = false;
 
@@ -57,23 +62,23 @@ export const SideBar = () => {
       const els = [burgerBtn, sideBar, backDrop];
       for (const e of els) {
         if (!e) continue;
-        console.log(e);
 
         e.classList.toggle("open", menuOpen);
       }
     };
 
-    burgerBtnContainer?.addEventListener("click", (e) => {
-      toggleMenu();
-    });
+    if (burgerBtnContainer)
+      addListener(burgerBtnContainer, "click", (e) => {
+        toggleMenu();
+      });
 
     if (backDrop)
-      backDrop.addEventListener("click", (e) => {
+      addListener(backdrop, "click", (e) => {
         toggleMenu();
       });
 
     if (sideBar)
-      sideBar.addEventListener("transitionend", () => {
+      addListener(sideBar, "transitionend", () => {
         const mainElement = document.querySelector(".main") as HTMLElement;
         if (sideBar.classList.contains("open")) {
           if (mainElement) mainElement.style.overflow = "hidden";
@@ -83,7 +88,7 @@ export const SideBar = () => {
       });
 
     if (avatar)
-      avatar.addEventListener("click", (e) => {
+      addListener(avatar, "click", (e) => {
         if ((e.target as Element)?.closest(".logout-btn")) return;
 
         toggleMenu(false);
