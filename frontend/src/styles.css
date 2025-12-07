@@ -1368,6 +1368,7 @@ User Details
 */
 
 .user-details {
+  margin-top: var(--header-height);
   padding: 2rem;
   font-family: sans-serif;
   color: var(--clr-black);
