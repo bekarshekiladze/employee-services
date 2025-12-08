@@ -1,4 +1,5 @@
 import { Employee } from "../../../types/employee.js";
+import { avatar } from "../../../utils/assetLoader.js";
 import { mobileListTemplate } from "./templates/mobileListTemplate.js";
 
 export const renderEmployeesListMobile = (employees: Employee[]) => {
@@ -31,7 +32,7 @@ export const renderEmployeesListMobile = (employees: Employee[]) => {
       const departmentElement = card.querySelector(".department-name");
 
       if (imgElement) {
-        imgElement.src = employee.user_avatar;
+        imgElement.src = avatar(employee.user_avatar);
         imgElement.alt = employee.first_name;
       }
 
