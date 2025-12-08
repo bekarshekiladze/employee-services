@@ -1,6 +1,7 @@
 import { getStoredUser, logOut } from "../auth/auth.js";
 import Router from "../Router.js";
 import { Employee } from "../types/employee.js";
+import { icon } from "../utils/assetLoader.js";
 import { addListener } from "../utils/eventListenerCleaner.js";
 import { backdrop } from "./backdrop.js";
 
@@ -41,7 +42,7 @@ export const SideBar = () => {
             <button class="support-button" type="button">
               <img
                 class="support-img"
-                src="/assets/images/icons/info.svg"
+                src=${icon("info.svg")}
                 alt="info"
               />
               <span class="support-text">support</span>
