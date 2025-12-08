@@ -1,6 +1,7 @@
 import { logOut } from "../../auth/auth.js";
 
 export const Header = () => {
+  
   const element = document.createElement("header");
   element.className = "header";
   element.innerHTML = `

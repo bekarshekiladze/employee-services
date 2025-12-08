@@ -1,5 +1,4 @@
-import { logIn, logOut } from "../auth/auth.js";
-import Router from "../Router.js";
+import { logIn } from "../auth/auth.js";
 
 export const LoginComponent = () => {
   const element = document.createElement("div");
@@ -29,8 +28,6 @@ export const LoginComponent = () => {
   `;
 
   const init = () => {
-    const SIGNIN_URL = "http://localhost:3000/sign-in";
-
     const form = element.querySelector(".login-form");
     const user = element.querySelector(".username") as HTMLInputElement;
     const secret = element.querySelector(".password") as HTMLInputElement;
@@ -43,17 +40,7 @@ export const LoginComponent = () => {
       const username = user?.value;
       const password = secret?.value;
 
-      const response = await fetch(SIGNIN_URL, {
-        method: "POST",
-        body: JSON.stringify({ username, password }),
-      });
-
-      if (response.ok) {
-        logIn(rememberMe.checked);
-        Router.navigate("/");
-      } else {
-        logOut();
-      }
+      await logIn({ username, password }, rememberMe.checked);
     });
   };
 

@@ -39,10 +39,6 @@ export const SideBar = () => {
 
   const init = () => {
     const logoutBtn = element.querySelector(".logout-btn") as HTMLElement;
-    addListener(logoutBtn, "click", () => {
-      logOut();
-      Router.resolve();
-    });
 
     const burgerBtnContainer = document.querySelector(
       ".burger-menu"
@@ -66,7 +62,11 @@ export const SideBar = () => {
         e.classList.toggle("open", menuOpen);
       }
     };
-
+    addListener(logoutBtn, "click", () => {
+      logOut();
+      Router.resolve();
+      toggleMenu(false);
+    });
     if (burgerBtnContainer)
       addListener(burgerBtnContainer, "click", (e) => {
         toggleMenu();

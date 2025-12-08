@@ -17,6 +17,8 @@ export type Manager = {
   last_name: string;
 };
 
+export type Role = "Admin" | "HR" | "Employee";
+
 export type Employee = {
   _id: string;
   isRemoteWork: boolean;
@@ -26,7 +28,9 @@ export type Employee = {
   first_native_name: string;
   last_native_name: string;
   middle_native_name: string;
+  password: string;
   department: string;
+  role: Role;
   building: string;
   room: string;
   date_birth: DateOfBirth;
