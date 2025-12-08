@@ -1,8 +1,8 @@
-import { logOut } from "../../auth/auth.js";
+import { getStoredUser, logOut } from "../../auth/auth.js";
 
 export const Header = () => {
-  
   const element = document.createElement("header");
+  const currentUser = getStoredUser();
   element.className = "header";
   element.innerHTML = `
   <div class="center header-center">
@@ -24,16 +24,16 @@ export const Header = () => {
         </button>
         <!-- user profile -->
         <div class="user-profile">
-          <a class="user-info" href="/user/d6d206e5-2ca4-443d-8404-dc05284e2d15">
+          <a class="user-info" href="/user/${currentUser?._id}">
             <div class="user-info-content">
               <!-- avatar -->
               <img
                 class="img avatar"
-                src="/assets/images/avatars/luffy.webp"
-                alt="Steve Cook"
+                src="${currentUser?.user_avatar}"
+                alt="${currentUser?.first_name}"
               />
               <!-- name -->
-              <p class="username">Luffy Monkey</p>
+              <p class="username">${currentUser?.first_name} ${currentUser?.last_name}</p>
             </div>
           </a>
           <button class="logout-btn">

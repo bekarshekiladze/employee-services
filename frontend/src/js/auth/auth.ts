@@ -15,6 +15,13 @@ export const storeUser = (user: Employee, isSaved: boolean = false) => {
   storage.setItem("currentUser", JSON.stringify(user));
 };
 
+export const getStoredUser = (): Employee | null => {
+  const userData =
+    sessionStorage.getItem("currentUser") ||
+    localStorage.getItem("currentUser");
+  return userData ? JSON.parse(userData) : null;
+};
+
 export const logOut = () => {
   localStorage.removeItem("currentUser");
   sessionStorage.removeItem("currentUser");
@@ -36,8 +43,7 @@ export const logIn = async (
       return null;
     }
 
-    const { message, user } = await response.json();
-    console.log(user);
+    const { message, body: user } = await response.json();
 
     storeUser(user, rememberMe);
     Router.navigate("/");

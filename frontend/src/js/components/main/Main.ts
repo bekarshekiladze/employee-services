@@ -225,7 +225,6 @@ export const Main = () => {
 
   const init = async () => {
     const employees = await getData("http://localhost:3000/users");
-    console.log(employees);
 
     renderEmployees(employees);
     initiateBasicForm(employees);

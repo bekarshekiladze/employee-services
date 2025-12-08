@@ -1,9 +1,16 @@
-import { logOut } from "../auth/auth.js";
+import { getStoredUser, logOut } from "../auth/auth.js";
 import Router from "../Router.js";
+import { Employee } from "../types/employee.js";
 import { addListener } from "../utils/eventListenerCleaner.js";
 import { backdrop } from "./backdrop.js";
 
 export const SideBar = () => {
+  const currentUser: Employee | null = getStoredUser();
+  const {
+    first_name: firstname,
+    last_name: lastname,
+    user_avatar: avatar,
+  } = currentUser || {};
   const element = document.createElement("aside");
   element.className = "side-menu";
   element.id = "side-menu";
@@ -12,12 +19,12 @@ export const SideBar = () => {
           <div class="side-user-profile">
             <button class="avatar" >
               <img
-                src="/assets/images/avatars/Luffy.webp"
+                src="${avatar}"
                 alt="Steve Cook"
                 class="img"
               />
             </button>
-            <h4 class="username">Steve Cook</h4>
+            <h4 class="username">${firstname} ${lastname}</h4>
             <a class="logout-btn">Sign out</a>
           </div>
           <!-- navbar -->

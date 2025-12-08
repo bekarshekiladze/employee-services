@@ -40,7 +40,7 @@ export const LoginComponent = () => {
       const username = user?.value;
       const password = secret?.value;
 
-      await logIn({ username, password }, rememberMe.checked);
+      const message = await logIn({ username, password }, rememberMe.checked);
     });
   };
 
