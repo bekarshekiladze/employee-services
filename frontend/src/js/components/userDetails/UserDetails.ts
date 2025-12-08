@@ -31,7 +31,12 @@ export const UserDetails = async (id: string) => {
     <article class="user">
 
       <section class="avatar">
-        <img src=${user_avatar} alt="${first_name}" class="img avatar-img"/>
+        <img src=${
+          new URL(
+            `../../../assets/images/avatars/${user_avatar}`,
+            import.meta.url
+          ).href
+        } alt="${first_name}" class="img avatar-img"/>
 
         <div class="username">
           <h2 class="title">${first_name} ${last_name}</h2>
@@ -39,12 +44,18 @@ export const UserDetails = async (id: string) => {
         </div>
 
         <button class="btn copy-link">
-          <img src="/assets/images/icons/copy.svg" alt="icon" />
+          <img src=${
+            new URL("../../../assets/images/icons/copy.svg", import.meta.url)
+              .href
+          } alt="icon" />
           <span class="text">Copy link</span>
         </button>
 
         <button class="btn edit">
-          <img src="/assets/images/icons/edit.svg" alt="icon" />
+          <img src=${
+            new URL("../../../assets/images/icons/edit.svg", import.meta.url)
+              .href
+          } alt="icon" />
           <span class="text">Edit</span>
         </button>
       </section>
@@ -60,7 +71,12 @@ export const UserDetails = async (id: string) => {
             <!-- row pattern repeats -->
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/briefcase.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/briefcase.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Department</span>
               </div>
               <div class="value">${department}</div>
@@ -68,7 +84,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/building.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/building.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Building</span>
               </div>
               <div class="value">${building}</div>
@@ -76,7 +97,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/door.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/door.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Room</span>
               </div>
               <div class="value">${room}</div>
@@ -84,7 +110,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/hash.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/hash.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Desk number</span>
               </div>
               <div class="value">${desk_number}</div>
@@ -92,7 +123,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/calendar.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/calendar.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Date of birth</span>
               </div>
               <div class="value">${formatDate(date_birth)}</div>
@@ -100,7 +136,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/user.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/user.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Manager</span>
               </div>
               <div class="value blue-text">John Snow</div>
@@ -117,7 +158,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/phone.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/phone.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Mobile phone</span>
               </div>
               <div class="value blue-text">${phone}</div>
@@ -125,7 +171,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/email.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/email.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Email</span>
               </div>
               <div class="value blue-text">${email}</div>
@@ -133,7 +184,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/skype.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/skype.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Skype</span>
               </div>
               <div class="value blue-text">${skype}</div>
@@ -141,7 +197,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/c-number.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/c-number.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">C-Number</span>
               </div>
               <div class="value">${cnumber}</div>
@@ -158,7 +219,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/globe.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/globe.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Citizenship</span>
               </div>
               <div class="value">${citizenship}</div>
@@ -166,7 +232,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/visa.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/visa.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Visa 1</span>
               </div>
               <div class="value">${type} (${issuing_country})</div>
@@ -174,7 +245,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/calendar.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/calendar.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Visa 1 validity period (expired)</span>
               </div>
               <div class="value">${formatDate(start_date)} – ${formatDate(
@@ -184,7 +260,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/visa.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/visa.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Visa 2</span>
               </div>
               <div class="value">National visa type C (Country)</div>
@@ -192,7 +273,12 @@ export const UserDetails = async (id: string) => {
 
             <div class="row">
               <div class="field">
-                <img src="/assets/images/icons/calendar.svg" class="field-icon" />
+                <img src=${
+                  new URL(
+                    "../../../assets/images/icons/calendar.svg",
+                    import.meta.url
+                  ).href
+                } class="field-icon" />
                 <span class="field-name">Visa 2 validity period</span>
               </div>
               <div class="value">10 May 2024 – 09 May 2025</div>

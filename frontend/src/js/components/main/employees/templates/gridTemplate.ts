@@ -1,3 +1,5 @@
+import { icon } from "../../../../utils/assetLoader";
+
 export const gridTemplate = () => {
   const div = document.createElement("div");
 
@@ -16,11 +18,11 @@ export const gridTemplate = () => {
     <!-- info -->
     <div class="employee-info">
       <div class="field">
-        <img src="./assets/images/icons/briefcase.svg" alt="briefcase" />
+        <img src=${icon("briefcase.svg")} />
         <span class="department">Web & Mobile</span>
       </div>
       <div class="door">
-        <img src="./assets/images/icons/door.svg" alt="door" />
+        <img src=${icon("door.svg")} alt="door" />
         <span class="room">LPT1403</span>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { renderEmployees } from "./employees/renderEmployees.js";
 import { initiateBasicForm } from "./simpleSearch.js";
 import { cardClickHandler } from "./employees/cardClickHandler.js";
 import { addListener } from "../../utils/eventListenerCleaner.js";
+import { icon } from "../../utils/assetLoader.js";
 
 export const Main = () => {
   const element = document.createElement("main");
@@ -154,7 +155,7 @@ export const Main = () => {
                         <th>
                           <div class="table-header photo">
                             <img
-                              src="./assets/images/icons/circle.svg"
+                              src=${icon("circle.svg")}
                               alt="circle"
                             />
                             <span class="th-text">Photo</span>
@@ -163,7 +164,7 @@ export const Main = () => {
                         <th>
                           <div class="table-header name">
                             <img
-                              src="./assets/images/icons/user.svg"
+                              src=${icon("user.svg")}
                               alt="circle"
                             />
                             <span class="th-text">Name</span>
@@ -172,7 +173,7 @@ export const Main = () => {
                         <th>
                           <div class="table-header department">
                             <img
-                              src="./assets/images/icons/briefcase.svg"
+                              src=${icon("briefcase.svg")}
                               alt="circle"
                             />
                             <span class="th-text">Department</span>
@@ -181,7 +182,7 @@ export const Main = () => {
                         <th>
                           <div class="table-header room">
                             <img
-                              src="./assets/images/icons/door.svg"
+                              src=${icon("door.svg")}
                               alt="circle"
                             />
                             <span class="th-text">Room</span>
@@ -205,7 +206,12 @@ export const Main = () => {
             <section class="search-panel-toggle">
               <div class="center search-panel-center">
                 <img
-                  src="./assets/images/icons/search.svg"
+                  src=${
+                    new URL(
+                      "../../../assets/images/icons/search.svg",
+                      import.meta.url
+                    ).href
+                  }
                   alt="magnifier"
                 /><span>open search panel</span>
               </div>

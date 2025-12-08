@@ -4,6 +4,15 @@ export const Header = () => {
   const element = document.createElement("header");
   const currentUser = getStoredUser();
   element.className = "header";
+
+  let avatarUrl = "";
+  // if (currentUser?.user_avatar) {
+  //   avatarUrl = new URL(
+  //     `../../../assets/images/avatars/${currentUser.user_avatar}`,
+  //     import.meta.url
+  //   ).href;
+  // }
+
   element.innerHTML = `
   <div class="center header-center">
       <!-- Heading -->
@@ -19,7 +28,10 @@ export const Header = () => {
       <div class="header-info">
         <!-- support info -->
         <button type="button" class="support">
-          <img src="/assets/images/icons/info.svg" alt="info" />
+          <img src=${
+            new URL("../../../assets/images/icons/info.svg", import.meta.url)
+              .href
+          } alt="info" />
           <span>support</span>
         </button>
         <!-- user profile -->
@@ -29,15 +41,25 @@ export const Header = () => {
               <!-- avatar -->
               <img
                 class="img avatar"
-                src="${currentUser?.user_avatar}"
+                src=${
+                  new URL(
+                    `../../../assets/images/avatars/${currentUser?.user_avatar}`,
+                    import.meta.url
+                  ).href
+                }
                 alt="${currentUser?.first_name}"
               />
               <!-- name -->
-              <p class="username">${currentUser?.first_name} ${currentUser?.last_name}</p>
+              <p class="username">${currentUser?.first_name} ${
+    currentUser?.last_name
+  }</p>
             </div>
           </a>
           <button class="logout-btn">
-            <img src="/assets/images/icons/power.svg" alt="logout button" />
+            <img src=${
+              new URL("../../../assets/images/icons/power.svg", import.meta.url)
+                .href
+            } />
           </button>
         </div>
       </div>
@@ -48,7 +70,6 @@ export const Header = () => {
         </button>
       </div>
     </div>`;
-
   const init = () => {
     element.querySelector(".logout-btn")?.addEventListener("click", logOut);
   };

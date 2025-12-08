@@ -1,4 +1,5 @@
 import { Employee } from "../../../types/employee.js";
+import { avatar } from "../../../utils/assetLoader.js";
 import { listTemplate } from "./templates/listTemplate.js";
 
 export const renderEmployeesList = (employees: Employee[]) => {
@@ -26,7 +27,7 @@ export const renderEmployeesList = (employees: Employee[]) => {
         ".employee-img .img"
       ) as HTMLImageElement;
       if (imgElement) {
-        imgElement.src = employee.user_avatar;
+        imgElement.src = avatar(employee.user_avatar);
         imgElement.alt = employee.first_name;
       }
 

@@ -1,4 +1,5 @@
 import { Employee } from "../../../types/employee.js";
+import { avatar } from "../../../utils/assetLoader.js";
 import { notFoundCreator } from "./notFound.js";
 import { gridTemplate } from "./templates/gridTemplate.js";
 
@@ -35,7 +36,7 @@ export const renderEmployeesGrid = (employees: Employee[]) => {
 
       const avatarImg = card.querySelector(".avatar .img") as HTMLImageElement;
       if (avatarImg) {
-        avatarImg.src = employee.user_avatar;
+        avatarImg.src = avatar(employee.user_avatar);
         avatarImg.alt = employee.first_name;
       }
       const nameEl = card.querySelector(".name");

@@ -19,7 +19,12 @@ export const SideBar = () => {
           <div class="side-user-profile">
             <button class="avatar" >
               <img
-                src="${avatar}"
+                src=${
+                  new URL(
+                    `../../assets/images/avatars/${avatar}`,
+                    import.meta.url
+                  ).href
+                }
                 alt="Steve Cook"
                 class="img"
               />
