@@ -107,6 +107,13 @@ export const SideBar = () => {
 
         toggleMenu(false);
       });
+
+    const mq = window.matchMedia("(min-width: 48rem)");
+    addListener(mq, "change", (e) => {
+      if ((e as MediaQueryListEvent).matches) {
+        toggleMenu(false);
+      }
+    });
   };
 
   return { element, init };

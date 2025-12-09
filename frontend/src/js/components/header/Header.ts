@@ -65,7 +65,7 @@ export const Header = () => {
       </div>
       <!-- Burger button-->
       <div class="burger-menu">
-        <button for="sidebar-toggle" class="burger-btn">
+        <button  class="burger-btn">
           <span></span>
         </button>
       </div>

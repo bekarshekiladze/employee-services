@@ -1,11 +1,11 @@
 const listenerRegistry: Array<{
-  target: HTMLElement;
+  target: HTMLElement | MediaQueryList;
   type: string;
   handler: EventListener;
 }> = [];
 
 export function addListener(
-  target: HTMLElement,
+  target: HTMLElement | MediaQueryList,
   type: string,
   handler: EventListener
 ) {
