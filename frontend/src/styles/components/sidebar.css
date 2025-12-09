@@ -1,0 +1,142 @@
+.side-menu {
+  position: absolute;
+  z-index: 15;
+  background: rgba(61, 47, 47, 0.5);
+  top: var(--header-height);
+  left: 0;
+  width: 20rem;
+  min-height: calc(100% - var(--header-height));
+  transform: translateX(-100%);
+  transition: all 0.3s ease;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  background: white;
+  color: var(--clr-dark-grey);
+}
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.backdrop {
+  position: absolute;
+  inset: var(--header-height) 0 0 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 14;
+}
+
+/* user profile */
+.side-user-profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "avatar name"
+    "avatar logout";
+
+  gap: 0.25rem 1rem;
+  padding: 1.5rem 1.5rem 2rem;
+  box-shadow: var(--box-shadow-underline);
+}
+.side-user-profile .avatar {
+  grid-area: avatar;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.side-user-profile .username {
+  grid-area: name;
+  align-self: end;
+  /* font-size: 0.8rem; */
+  font-size: 1.1rem;
+}
+.side-user-profile .logout-btn {
+  /* font-size: 0.7rem; */
+  font-size: 1rem;
+  grid-area: logout;
+  color: var(--clr-red);
+  text-decoration: underline;
+  text-align: start;
+}
+
+/* nav */
+.side-navbar {
+  text-transform: capitalize;
+  /* font-size: 0.75rem; */
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 1rem 1.5rem 2rem;
+
+  box-shadow: var(--box-shadow-underline);
+}
+
+/* support */
+.side-menu-support {
+  justify-self: center;
+  align-self: end;
+  padding: 1rem;
+}
+.side-menu-support .support-button {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 0.25rem;
+  color: white;
+  text-transform: uppercase;
+  /* padding: 0.5rem 0.75rem; */
+  padding: 0.75rem 1.2rem;
+  background: var(--clr-blue);
+  border-radius: 10rem;
+}
+
+.side-menu-support .support-img {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.side-menu-support .support-text {
+  font-size: 0.75rem;
+}
+
+@media screen and (max-width: 30rem) {
+  .side-menu {
+    width: 15rem;
+  }
+  .side-menu.open {
+    transform: translateX(0);
+  }
+
+  /* user profile */
+  .side-user-profile .avatar {
+    width: 3rem;
+    height: 3rem;
+  }
+  .side-user-profile .username {
+    font-size: 0.8rem;
+  }
+  .side-user-profile .logout-btn {
+    font-size: 0.7rem;
+  }
+
+  /* nav */
+  .side-navbar {
+    font-size: 0.75rem;
+  }
+
+  /* support */
+  .side-menu-support .support-button {
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .side-menu-support .support-img {
+    width: 1rem;
+    height: 1rem;
+  }
+  .side-menu-support .support-text {
+    font-size: 0.55rem;
+  }
+}

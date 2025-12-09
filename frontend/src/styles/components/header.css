@@ -1,0 +1,318 @@
+.container {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  color: var(--clr-black);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 15;
+
+  background: var(--clr-blue);
+  color: white;
+  box-shadow: inset 0 -0.45rem var(--clr-dark-blue);
+}
+
+.header-center {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* logo */
+.heading {
+  text-transform: uppercase;
+}
+.heading .heading-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.header-info,
+.header-info .support,
+.header-info .user-profile,
+.header-info .user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* navbar */
+.navbar {
+  height: 100%;
+}
+.navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  text-transform: capitalize;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 1rem 1.5rem;
+}
+.navbar .nav-link.active::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.45rem;
+  background: var(--clr-light-blue);
+  border-radius: 0.45rem;
+}
+
+/* header info */
+.header-info {
+  height: 3.25rem;
+  display: flex;
+  gap: 2rem;
+}
+.header-info .support {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+}
+
+.header-info .user-profile {
+  height: 100%;
+  display: flex;
+  gap: 4rem;
+}
+.header-info .user-profile .logout-btn {
+  aspect-ratio: 1/1;
+  display: grid;
+  place-content: center;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  border: none;
+  height: 100%;
+}
+
+.header-info .user-profile .user-info {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 1.5rem;
+  height: 100%;
+  padding: 0.75rem 1rem;
+}
+
+.user-info .user-info-content {
+  margin-left: -0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.user-info .user-info-content .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.user-info .user-info-content .username {
+  text-transform: uppercase;
+}
+
+.user-info .user-info-content .avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.user-info .user-info-content .username {
+  text-transform: uppercase;
+}
+
+/* burger menu btn*/
+
+.burger-btn {
+  display: block;
+  width: var(--hamburger-width);
+  height: var(--hamburger-height);
+  position: relative;
+}
+
+.burger-btn span,
+.burger-btn::before,
+.burger-btn::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: var(--hamburger-bar-height);
+  transform-origin: center;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+}
+.burger-btn::before {
+  content: "";
+  top: 0;
+  transition: all 0.3s ease;
+}
+
+.burger-btn span {
+  top: 50%;
+  transform: translateY(-50%);
+  transition: all 0.25s ease-out;
+}
+
+.burger-btn::after {
+  content: "";
+  top: 100%;
+  transform: translateY(-100%);
+  transition: all 0.3s ease;
+}
+
+.burger-btn.open::before {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.burger-btn.open > span {
+  width: 0;
+  opacity: 0;
+}
+.burger-btn.open::after {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.burger-menu,
+.sidebar-toggl {
+  display: none;
+}
+
+.backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 48rem) {
+  .header-info,
+  .navbar {
+    display: none;
+  }
+  .burger-menu {
+    display: block;
+  }
+}
+@media screen and (max-width: 80rem) {
+  :root {
+    --header-height: 6rem;
+  }
+  /* logo */
+  .heading .heading-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .heading .heading-subtitle {
+    font-size: 0.9rem;
+  }
+  /* navbar */
+  .navbar .nav-link {
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  /* header info */
+  .header-info {
+    height: 2.75rem;
+    gap: 1.5rem;
+  }
+  .header-info .support {
+    gap: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .header-info .user-profile {
+    gap: 2.75rem;
+  }
+  .header-info .user-profile .logout-btn {
+    padding: 0.65rem;
+  }
+
+  .user-info .user-info-content {
+    margin-left: -0.75rem;
+    gap: 0.5rem;
+  }
+  .user-info .user-info-content .avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .user-info .user-info-content .username {
+    font-size: 0.75rem;
+  }
+}
+
+@media screen and (max-width: 60rem) {
+  /* logo */
+  .heading .heading-title {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .heading .heading-subtitle {
+    font-size: 0.75rem;
+  }
+  /* navbar */
+  .navbar .nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  /* header info */
+  .header-info {
+    height: 2.25rem;
+    gap: 1rem;
+  }
+  .header-info .support {
+    gap: 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  .header-info .user-profile {
+    gap: 1.8rem;
+  }
+  .header-info .user-profile .logout-btn {
+    padding: 0.45rem;
+  }
+
+  .user-info .user-info-content {
+    margin-left: -0.75rem;
+    gap: 0.35rem;
+  }
+  .user-info .user-info-content .avatar {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  .user-info .user-info-content .username {
+    font-size: 0.65rem;
+  }
+}
+
+@media screen and (max-width: 48rem) {
+  :root {
+    --header-height: 3.125rem;
+  }
+  .header {
+    box-shadow: none;
+  }
+  /* logo */
+  .heading .heading-subtitle {
+    font-size: 0.8rem;
+  }
+  .heading .heading-title {
+    font-size: 0.85rem;
+  }
+  :root {
+    --hamburger-width: 15px;
+    --hamburger-height: 15px;
+  }
+}

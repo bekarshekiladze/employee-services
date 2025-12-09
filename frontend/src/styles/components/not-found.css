@@ -1,0 +1,53 @@
+.nothing-found {
+  background-color: white;
+  padding: 5vw 0;
+  margin: 0 auto;
+  gap: 1rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+  max-height: 70vh;
+  width: 100%;
+  border-radius: 0.5rem;
+  box-shadow: var(--box-shadow-1);
+}
+.nothing-found-image {
+  border-radius: 0.5rem;
+  width: 14rem;
+}
+.nothing-found-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--clr-dark-grey);
+}
+.nothing-found-text {
+  font-size: 1.3rem;
+  color: var(--clr-light-grey3);
+  font-weight: 500;
+  max-width: 24rem;
+}
+@media screen and (max-width: 80rem) {
+  .nothing-found {
+    padding: 5vw 0;
+    gap: 1rem;
+    border-radius: 0.5rem;
+  }
+  .nothing-found-image {
+    border-radius: 0.5rem;
+    width: 12rem;
+  }
+  .nothing-found-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--clr-dark-grey);
+  }
+  .nothing-found-text {
+    font-size: 1.1rem;
+    color: var(--clr-light-grey3);
+    font-weight: 500;
+    max-width: 24rem;
+  }
+}

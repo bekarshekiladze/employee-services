@@ -11,13 +11,14 @@ export const SideBar = () => {
     first_name: firstname,
     last_name: lastname,
     user_avatar: avatar,
+    _id,
   } = currentUser || {};
   const element = document.createElement("aside");
   element.className = "side-menu";
   element.id = "side-menu";
   element.innerHTML = `
           <!-- profile -->
-          <div class="side-user-profile">
+          <a href="/user/${_id}" class="side-user-profile">
             <button class="avatar" >
               <img
                 src=${
@@ -31,8 +32,8 @@ export const SideBar = () => {
               />
             </button>
             <h4 class="username">${firstname} ${lastname}</h4>
-            <a class="logout-btn">Sign out</a>
-          </div>
+            <button class="logout-btn">Sign out</button>
+          </a>
           <!-- navbar -->
           <nav class="side-navbar">
             <a href="" class="side-nav-link active">address book</a>
@@ -105,8 +106,6 @@ export const SideBar = () => {
         if ((e.target as Element)?.closest(".logout-btn")) return;
 
         toggleMenu(false);
-
-        Router.navigate("/user/d6d206e5-2ca4-443d-8404-dc05284e2d15");
       });
   };
 

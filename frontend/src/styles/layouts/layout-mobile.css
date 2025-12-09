@@ -1,0 +1,115 @@
+:root {
+  --search-panel-toggle-height: 2.5rem;
+}
+.mobile-content {
+  margin-top: calc(var(--header-height) + var(--search-panel-toggle-height));
+}
+
+.mobile-content .search-panel-toggle {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  height: var(--search-panel-toggle-height);
+  z-index: 10;
+
+  background: var(--clr-dark-blue2);
+  color: rgba(255, 255, 255, 0.55);
+}
+.mobile-content .search-panel-center {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobile-content .employees-count {
+  height: 4rem;
+  line-height: 4rem;
+  text-align: center;
+}
+
+/* single employee */
+.mobile-content .employee {
+  background: white;
+  height: 7.25rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--box-shadow-1);
+
+  display: grid;
+  grid-template-rows: auto auto;
+}
+.mobile-content .employee:not(:last-child) {
+  margin-bottom: 1rem;
+}
+.mobile-content .avatar {
+  display: flex;
+  align-items: center;
+  /* justify-content: start; */
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 1rem 0.5rem 1rem;
+  box-shadow: var(--box-shadow-underline);
+}
+
+.employee-img-wrapper {
+  position: relative;
+}
+
+.mobile-content .employee-img-wrapper.remote::after {
+  content: "";
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-image: url(./assets/images/icons/home.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+
+  left: 0rem;
+  bottom: 0rem;
+  transform: translate(-25%, 25%);
+
+  border-radius: 50%;
+  outline: 3px solid white;
+  background-color: var(--clr-purple);
+}
+
+.mobile-content .avatar .img {
+  width: 3.125rem;
+  height: 3.125rem;
+  border-radius: 50%;
+}
+
+.mobile-content .department {
+  /* margin-left: 4.125rem; */
+  display: flex;
+  /* justify-content: start; */
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.mobile-content .department-name {
+  color: var(--clr-dark-blue);
+  font-size: 0.75rem;
+}
+
+@media screen and (max-width: 30rem) {
+  .mobile-content .employees-count {
+    text-align: start;
+  }
+
+  .mobile-content .avatar {
+    justify-content: start;
+  }
+
+  .mobile-content .department {
+    margin-left: 4.125rem;
+    justify-content: start;
+  }
+
+  .mobile-content .employee:not(:last-child) {
+    margin-bottom: 0.25rem;
+  }
+}
