@@ -5,6 +5,7 @@ export const UserDetails = async (id: string) => {
   const user = await getUser(id);
   if (!user) throw new Error("User not found.");
   const {
+    isRemoteWork,
     building,
     room,
     phone,
@@ -31,12 +32,16 @@ export const UserDetails = async (id: string) => {
     <article class="user">
 
       <section class="avatar">
-        <img src=${
-          new URL(
-            `../../../assets/images/avatars/${user_avatar}`,
-            import.meta.url
-          ).href
-        } alt="${first_name}" class="img avatar-img"/>
+        <div class="user-details-avatar-wrapper${
+          isRemoteWork ? " remote" : ""
+        }">
+          <img src=${
+            new URL(
+              `../../../assets/images/avatars/${user_avatar}`,
+              import.meta.url
+            ).href
+          } alt="${first_name}" class="img avatar-img"/>
+        </div>
 
         <div class="username">
           <h2 class="title">${first_name} ${last_name}</h2>

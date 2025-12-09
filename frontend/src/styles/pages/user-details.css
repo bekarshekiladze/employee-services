@@ -20,6 +20,26 @@
 }
 
 /* left side */
+.user-details-avatar-wrapper {
+  position: relative;
+}
+.user-details-avatar-wrapper.remote::after {
+  content: "";
+  position: absolute;
+  width: 3.5rem;
+  height: 3.5rem;
+  background-image: url(../../assets/images/icons/home.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+
+  left: 10%;
+  bottom: 10%;
+  transform: translate(-25%, 25%);
+
+  border-radius: 50%;
+  outline: 3px solid white;
+  background-color: var(--clr-purple);
+}
 
 .user-details .avatar {
   display: flex;

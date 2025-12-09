@@ -1,0 +1,22 @@
+/* Globals */
+@import "./globals/fonts";
+@import "./globals/variables";
+@import "./globals/base";
+@import "./globals/utilities";
+
+/* Layouts */
+@import "./layouts/layout-main";
+@import "./layouts/layout-mobile";
+@import "./layouts/responsive";
+@import "./layouts/container";
+
+/* Components */
+@import "./components/header";
+@import "./components/sidebar";
+@import "./components/search";
+@import "./components/employees";
+@import "./components/not-found";
+
+/* Pages */
+@import "./pages/login";
+@import "./pages/user-details";
