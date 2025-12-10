@@ -10,8 +10,8 @@ removeAllListeners();
 const root = document.getElementById("root");
 
 // Temporary settings page
-Router.add("/settings", Home, true);
-Router.add("/", Settings, true);
+Router.add("/", Home, true);
+Router.add("/settings", Settings, true);
 Router.add(
   "/user/:id",
   (params) => {

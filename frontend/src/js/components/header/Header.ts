@@ -1,4 +1,5 @@
 import { getStoredUser, logOut } from "../../auth/auth.js";
+import { addListener } from "../../utils/eventListenerCleaner.js";
 
 export const Header = () => {
   const element = document.createElement("header");
@@ -22,7 +23,8 @@ export const Header = () => {
       </a>
       <!-- Navbar -->
       <nav class="navbar">
-        <a href="/" class="nav-link active">address book</a>
+        <a href="/" class="nav-link address-book-link active">address book</a>
+        <a href="/settings" class="nav-link settings-link">Settings</a>
       </nav>
       <!-- Info -->
       <div class="header-info">
