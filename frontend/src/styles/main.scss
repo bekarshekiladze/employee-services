@@ -1,22 +1,23 @@
 /* Globals */
-@import "./globals/fonts";
-@import "./globals/variables";
-@import "./globals/base";
-@import "./globals/utilities";
+@forward "./globals/fonts";
+@forward "./globals/variables";
+@forward "./globals/base";
+@forward "./globals/utilities";
 
 /* Layouts */
-@import "./layouts/layout-main";
-@import "./layouts/layout-mobile";
-@import "./layouts/responsive";
-@import "./layouts/container";
+@forward "./layouts/layout-main";
+@forward "./layouts/layout-mobile";
+@forward "./layouts/responsive";
+@forward "./layouts/container";
 
 /* Components */
-@import "./components/header";
-@import "./components/sidebar";
-@import "./components/search";
-@import "./components/employees";
-@import "./components/not-found";
+@forward "./components/header";
+@forward "./components/sidebar";
+@forward "./components/search";
+@forward "./components/employees";
+@forward "./components/not-found";
+@forward "./components/settings";
 
 /* Pages */
-@import "./pages/login";
-@import "./pages/user-details";
+@forward "./pages/login";
+@forward "./pages/user-details";

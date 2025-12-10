@@ -1,11 +1,11 @@
 import { switchForm } from "./switchers/switchForm.js";
 import { switchView } from "./switchers/switchView.js";
-import { getData } from "../../utils/getData.js";
 import { renderEmployees } from "./employees/renderEmployees.js";
 import { initiateBasicForm } from "./simpleSearch.js";
 import { cardClickHandler } from "./employees/cardClickHandler.js";
 import { addListener } from "../../utils/eventListenerCleaner.js";
 import { icon } from "../../utils/assetLoader.js";
+import { getEmployees } from "./employees/getEmployees.js";
 
 export const Main = () => {
   const element = document.createElement("main");
@@ -230,7 +230,7 @@ export const Main = () => {
         `;
 
   const init = async () => {
-    const employees = await getData("http://localhost:3000/users");
+    const employees = await getEmployees();
 
     renderEmployees(employees);
     initiateBasicForm(employees);

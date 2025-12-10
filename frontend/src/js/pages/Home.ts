@@ -3,9 +3,10 @@ import { Header } from "../components/header/Header.js";
 import { Main } from "../components/main/Main.js";
 import { SideBar } from "../components/SideBar.js";
 import { clearRoot } from "../utils/clearRoot.js";
-const root = document.getElementById("root");
+import { removeAllListeners } from "../utils/eventListenerCleaner.js";
 
 export const Home = () => {
+  const root = document.getElementById("root");
   const container = document.createElement("div");
   container.className = "container";
 
@@ -20,6 +21,9 @@ export const Home = () => {
 
   clearRoot();
   if (root) root.append(container);
+
+  removeAllListeners();
+  // Components Init
   header.init();
   sideBar.init();
   main.init();

@@ -32,7 +32,7 @@ export const Header = () => {
             new URL("../../../assets/images/icons/info.svg", import.meta.url)
               .href
           } alt="info" />
-          <span>support</span>
+          <span class="support-text">support</span>
         </button>
         <!-- user profile -->
         <div class="user-profile">

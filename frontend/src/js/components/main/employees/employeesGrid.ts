@@ -3,9 +3,8 @@ import { avatar } from "../../../utils/assetLoader.js";
 import { notFoundCreator } from "./notFound.js";
 import { gridTemplate } from "./templates/gridTemplate.js";
 
-const notFound = notFoundCreator();
-
 export const renderEmployeesGrid = (employees: Employee[]) => {
+  const notFound = notFoundCreator();
   const grid = document.querySelector(".employee-grid");
   const fragment = document.createDocumentFragment();
   const countEl = document.querySelector(".employees-section  .count");

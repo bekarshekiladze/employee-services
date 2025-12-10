@@ -1,6 +1,7 @@
 import Router from "./js/Router.js";
 import { Home } from "./js/pages/Home.js";
 import { LogIn } from "./js/pages/LogIn.js";
+import { Settings } from "./js/pages/Settings.js";
 import { UserPage } from "./js/pages/UserPage.js";
 import { clearRoot } from "./js/utils/clearRoot.js";
 import { removeAllListeners } from "./js/utils/eventListenerCleaner.js";
@@ -8,7 +9,9 @@ import { removeAllListeners } from "./js/utils/eventListenerCleaner.js";
 removeAllListeners();
 const root = document.getElementById("root");
 
-Router.add("/", Home, true);
+// Temporary settings page
+Router.add("/settings", Home, true);
+Router.add("/", Settings, true);
 Router.add(
   "/user/:id",
   (params) => {

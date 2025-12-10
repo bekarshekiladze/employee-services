@@ -1,16 +1,17 @@
 import { LoginComponent } from "../components/LoginComponent.js";
 import { clearRoot } from "../utils/clearRoot.js";
-
-const root = document.getElementById("root");
+import { removeAllListeners } from "../utils/eventListenerCleaner.js";
 
 export const LogIn = () => {
+  const root = document.getElementById("root");
   if (root) {
-    clearRoot();
-
     const logIn = LoginComponent();
 
     clearRoot();
     root.append(logIn.element);
+
+    removeAllListeners();
+    // component initialization
     logIn.init();
   }
 };

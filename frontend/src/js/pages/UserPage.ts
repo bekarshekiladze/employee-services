@@ -3,9 +3,10 @@ import { Header } from "../components/header/Header.js";
 import { SideBar } from "../components/SideBar.js";
 import { UserDetails } from "../components/userDetails/UserDetails.js";
 import { clearRoot } from "../utils/clearRoot.js";
-const root = document.getElementById("root");
+import { removeAllListeners } from "../utils/eventListenerCleaner.js";
 
 export const UserPage = async (userId: string) => {
+  const root = document.getElementById("root");
   const container = document.createElement("div");
   container.className = "container";
 
@@ -18,6 +19,9 @@ export const UserPage = async (userId: string) => {
 
   clearRoot();
   if (root) root.append(container);
+
+  removeAllListeners();
+  // component initializers
   header.init();
   sideBar.init();
   userDetails.init();

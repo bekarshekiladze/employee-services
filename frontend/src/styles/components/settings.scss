@@ -1,0 +1,250 @@
+.settings-section {
+  --outline-1: 1px solid rgba(11, 2, 88, 0.25);
+  margin-top: var(--header-height);
+}
+.settings-center {
+  margin: 1rem auto;
+  border-radius: 0.25rem;
+  box-shadow: var(--box-shadow-1);
+  overflow: hidden;
+}
+
+.section-header {
+  padding: 1rem;
+  box-shadow: var(--box-shadow-underline);
+  background: white;
+  .title {
+    text-transform: uppercase;
+    color: var(--clr-dark-grey);
+  }
+}
+
+.settings-table {
+  border-collapse: collapse;
+  border: none;
+  color: var(--clr-dark-grey);
+  width: 100%;
+  th,
+  td {
+    padding: 1rem 1.5rem;
+    border: none;
+    outline: none;
+  }
+  thead {
+    background: white;
+    box-shadow: var(--box-shadow-underline);
+    tr {
+      th {
+        text-align: start;
+      }
+
+      .user-filter-form {
+        .filter {
+          border: var(--outline-1);
+          padding: 0.25rem 0.5rem 0.25rem 3rem;
+          border-radius: 0.25rem;
+
+          background-image: url(../../assets/images/icons/search.svg);
+          background-repeat: no-repeat;
+          background-position: 0.5rem center;
+          &:focus {
+            outline: 3px solid rgba(11, 2, 88, 0.5);
+          }
+        }
+      }
+    }
+  }
+  tbody {
+    // single user row
+    tr:nth-child(even) {
+      background: white;
+    }
+
+    // user
+    .user {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: start;
+      align-items: center;
+      .avatar-wrapper {
+        width: 4rem;
+        height: 4rem;
+        .avatar {
+          border-radius: 50%;
+        }
+      }
+
+      .name-wrapper {
+        text-decoration: underline;
+        text-transform: capitalize;
+      }
+    }
+
+    // roles container
+    .roles-container {
+      overflow: hidden;
+      display: flex;
+      justify-content: stretch;
+      border: var(--outline-1);
+      border-radius: 0.25rem;
+      .role-btn {
+        color: var(--clr-grey);
+        text-transform: uppercase;
+        font-weight: 600;
+        flex: 1;
+        padding: 0.5rem 1rem;
+        &:not(:last-child) {
+          border-right: var(--outline-1);
+        }
+        &.active {
+          color: white;
+          background: var(--clr-blue);
+          border: 1px solid var(--clr-blue);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 60rem) {
+  .section-header {
+    .title {
+      font-size: 1.2rem;
+    }
+  }
+
+  .settings-table {
+    width: 100%;
+    th,
+    td {
+      padding: 1rem 0.5rem;
+    }
+    thead {
+      tr {
+        th {
+          text-align: start;
+        }
+
+        .user-filter-form {
+          .filter {
+            padding: 0.25rem 0.5rem 0.25rem 3rem;
+            border-radius: 0.25rem;
+
+            &:focus {
+              outline: 3px solid rgba(11, 2, 88, 0.5);
+            }
+          }
+        }
+      }
+    }
+    tbody {
+      // single user row
+
+      // user
+      .user {
+        justify-content: start;
+        .avatar-wrapper {
+          width: 4rem;
+          height: 4rem;
+        }
+
+        .name-wrapper {
+          text-decoration: underline;
+          text-transform: capitalize;
+        }
+      }
+
+      // roles container
+      .roles-container {
+        .role-btn {
+          font-weight: 600;
+          flex: 1;
+          padding: 0.5rem 0.75rem;
+        }
+      }
+    }
+  }
+}
+@media screen and (max-width: 48rem) {
+  .section-header {
+    .title {
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  }
+
+  .settings-table {
+    width: 100%;
+    th,
+    td {
+      padding: 1rem 0.25rem;
+    }
+    thead {
+      tr {
+        th {
+          text-align: center;
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        .user-filter-form {
+          .filter {
+            padding: 0.25rem 0.5rem 0.25rem 3rem;
+            border-radius: 0.25rem;
+            max-width: 10rem;
+            width: 100%;
+
+            &:focus {
+              outline: 3px solid rgba(11, 2, 88, 0.5);
+            }
+          }
+        }
+      }
+    }
+    tbody {
+      // single user row
+
+      // user
+      .user {
+        justify-content: start;
+        flex-direction: column;
+        .avatar-wrapper {
+          width: 4rem;
+          height: 4rem;
+        }
+
+        .name-wrapper {
+          text-decoration: underline;
+          text-transform: capitalize;
+          text-align: center;
+        }
+      }
+
+      // roles container
+      .roles-container {
+        flex-wrap: wrap;
+        border: none;
+        gap: 0.25rem;
+        .role-btn:not(.active) {
+          border: var(--outline-1) !important;
+        }
+        .role-btn {
+          border-radius: 0.25rem;
+          font-size: 0.7rem;
+          font-weight: 600;
+          flex: 1 1 calc(50% - 0.25rem);
+          padding: 0.5rem 0.75rem;
+          border: none;
+        }
+
+        &.admin-role {
+          .role-btn {
+            display: inline-block;
+            writing-mode: vertical-lr;
+            inline-size: 4rem;
+          }
+        }
+      }
+    }
+  }
+}
