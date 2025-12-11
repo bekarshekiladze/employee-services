@@ -1,4 +1,3 @@
-import Router from "../Router.js";
 import { Employee } from "../types/employee.js";
 
 const SIGNIN_URL = "http://localhost:3000/sign-in";
@@ -25,7 +24,7 @@ export const getStoredUser = (): Employee | null => {
 export const logOut = () => {
   localStorage.removeItem("currentUser");
   sessionStorage.removeItem("currentUser");
-  Router.resolve();
+  window.location.href = "/sign-in";
 };
 
 export const logIn = async (
@@ -46,7 +45,7 @@ export const logIn = async (
     const { message, body: user } = await response.json();
 
     storeUser(user, rememberMe);
-    Router.navigate("/");
+    // Router.navigate("/");
     return message;
   } catch (error) {
     logOut();

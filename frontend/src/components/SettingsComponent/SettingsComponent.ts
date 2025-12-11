@@ -1,4 +1,4 @@
-import { Employee } from "../../types/employee";
+import { Employee } from "../../../types/employee";
 import { getEmployees } from "../main/employees/getEmployees";
 import { singleSettingTemplate } from "./singleSettingTemplate";
 

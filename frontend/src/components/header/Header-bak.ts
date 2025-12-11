@@ -1,4 +1,5 @@
 import { getStoredUser, logOut } from "../../auth/auth.js";
+import { avatar, icon } from "../../utils/assetLoader.js";
 import { addListener } from "../../utils/eventListenerCleaner.js";
 
 export const Header = () => {
@@ -30,10 +31,7 @@ export const Header = () => {
       <div class="header-info">
         <!-- support info -->
         <button type="button" class="support">
-          <img src=${
-            new URL("../../../assets/images/icons/info.svg", import.meta.url)
-              .href
-          } alt="info" />
+          <img src=${icon("info.svg")} alt="info" />
           <span class="support-text">support</span>
         </button>
         <!-- user profile -->
@@ -43,12 +41,7 @@ export const Header = () => {
               <!-- avatar -->
               <img
                 class="img avatar"
-                src=${
-                  new URL(
-                    `../../../assets/images/avatars/${currentUser?.user_avatar}`,
-                    import.meta.url
-                  ).href
-                }
+                src=${avatar(currentUser?.user_avatar ?? "")}
                 alt="${currentUser?.first_name}"
               />
               <!-- name -->
@@ -74,6 +67,11 @@ export const Header = () => {
     </div>`;
   const init = () => {
     element.querySelector(".logout-btn")?.addEventListener("click", logOut);
+    const navbar = element.querySelector(".navbar");
+    navbar?.addEventListener("click", (e) => {
+      const navLink = (e.target as HTMLElement)?.closest(".nav-link");
+      console.log(navLink);
+    });
   };
 
   return { element, init };

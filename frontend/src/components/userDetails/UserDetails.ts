@@ -1,3 +1,4 @@
+import { avatar, icon } from "../../utils/assetLoader.js";
 import { formatDate } from "../../utils/formatDate.js";
 import { getUser } from "../../utils/getUser.js";
 
@@ -35,12 +36,9 @@ export const UserDetails = async (id: string) => {
         <div class="user-details-avatar-wrapper${
           isRemoteWork ? " remote" : ""
         }">
-          <img src=${
-            new URL(
-              `../../../assets/images/avatars/${user_avatar}`,
-              import.meta.url
-            ).href
-          } alt="${first_name}" class="img avatar-img"/>
+          <img src=${avatar(
+            user_avatar
+          )} alt="${first_name}" class="img avatar-img"/>
         </div>
 
         <div class="username">
@@ -49,18 +47,12 @@ export const UserDetails = async (id: string) => {
         </div>
 
         <button class="btn copy-link">
-          <img src=${
-            new URL("../../../assets/images/icons/copy.svg", import.meta.url)
-              .href
-          } alt="icon" />
+          <img src=${icon("copy.svg")} alt="icon" />
           <span class="text">Copy link</span>
         </button>
 
         <button class="btn edit">
-          <img src=${
-            new URL("../../../assets/images/icons/edit.svg", import.meta.url)
-              .href
-          } alt="icon" />
+          <img src=${icon("edit.svg")} alt="icon" />
           <span class="text">Edit</span>
         </button>
       </section>
