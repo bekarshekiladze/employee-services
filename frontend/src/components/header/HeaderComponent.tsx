@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import { getStoredUser, logOut } from "../../auth/auth";
 import { avatar, icon } from "../../utils/assetLoader";
 import { useAuth } from "../../contexts/AuthContext";
 
@@ -12,7 +11,6 @@ export default function HeaderComponent({
   onBurgerClick,
   isSidebarOpen,
 }: HeaderProps) {
-  const currentUser = getStoredUser();
   const { user, logout } = useAuth();
 
   return (
@@ -41,21 +39,20 @@ export default function HeaderComponent({
           </button>
           {/* user profile */}
           <div className="user-profile">
-            <a className="user-info" href={`/user/${currentUser?._id}`}>
+            <a className="user-info" href={`/user/${user?._id}`}>
               <div className="user-info-content">
                 <img
                   className="img avatar"
-                  src={avatar(currentUser?.user_avatar ?? "luffy.webp")}
-                  alt={currentUser?.first_name}
+                  src={avatar(user?.user_avatar ?? "luffy.webp")}
+                  alt={user?.first_name}
                 />
                 {/* name */}
                 <p className="username">
-                  {currentUser?.first_name || "Dummy"}{" "}
-                  {currentUser?.last_name || "Name"}
+                  {user?.first_name || "Dummy"} {user?.last_name || "Name"}
                 </p>
               </div>
             </a>
-            <button className="logout-btn" onClick={logOut}>
+            <button className="logout-btn" onClick={logout}>
               <img src={icon("power.svg")} />
             </button>
           </div>

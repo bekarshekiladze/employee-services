@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 import { avatar, icon } from "../utils/assetLoader";
 
 interface SidebarProps {
@@ -6,18 +8,25 @@ interface SidebarProps {
 }
 
 export default function SidebarComponent({ isOpen, onClose }: SidebarProps) {
+  const { logout, user } = useAuth();
   return (
     <aside className={`side-menu ${isOpen ? "open" : ""}`} id="side-menu">
       {/* profile */}
-      <a href="/user/${_id}" className="side-user-profile">
+      <NavLink to={`/users/${user?._id}`} className="side-user-profile">
         <button className="avatar">
-          <img src={avatar("luffy.webp")} alt="Steve Cook" className="img" />
+          <img
+            src={avatar(user?.user_avatar ?? "luffy.webp")}
+            alt="Steve Cook"
+            className="img"
+          />
         </button>
         <h4 className="username">
-          ${"dummy"} ${"name"}
+          {user?.first_name} {user?.last_name}
         </h4>
-        <button className="logout-btn">Sign out</button>
-      </a>
+        <button className="logout-btn" onClick={logout}>
+          Sign out
+        </button>
+      </NavLink>
       {/* navbar */}
       <nav className="side-navbar">
         <a href="" className="side-nav-link active">
