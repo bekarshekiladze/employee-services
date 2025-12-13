@@ -1,5 +1,5 @@
 import { backdrop } from "../components/backdrop-bak.js";
-import { Header } from "../components/header/Header-bak.js";
+import { Header } from "../components/Header/Header-bak.js";
 import { SideBar } from "../components/SideBar-bak.js";
 import { UserDetails } from "../components/userDetails/UserDetails.js";
 import { clearRoot } from "../utils/clearRoot.js";

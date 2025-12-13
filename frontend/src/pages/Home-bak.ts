@@ -1,6 +1,6 @@
 import { backdrop } from "../components/backdrop-bak.js";
-import { Header } from "../components/header/Header-bak.js";
-import { Main } from "../components/main/Main.js";
+import { Header } from "../components/Header/Header-bak.js";
+import { Main } from "../components/main/Main-bak.js";
 import { SideBar } from "../components/SideBar-bak.js";
 import { clearRoot } from "../utils/clearRoot.js";
 import { removeAllListeners } from "../utils/eventListenerCleaner.js";

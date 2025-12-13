@@ -1,6 +1,5 @@
-import { Employee } from "../types/employee.js";
-
-const SIGNIN_URL = "http://localhost:3000/sign-in";
+import { API_BASE_URL } from "../config";
+import { Employee } from "../types/employee";
 
 export const isAuth = () => {
   return (
@@ -24,7 +23,6 @@ export const getStoredUser = (): Employee | null => {
 export const logOut = () => {
   localStorage.removeItem("currentUser");
   sessionStorage.removeItem("currentUser");
-  window.location.href = "/sign-in";
 };
 
 export const logIn = async (
@@ -32,7 +30,7 @@ export const logIn = async (
   rememberMe = false
 ) => {
   try {
-    const response = await fetch(SIGNIN_URL, {
+    const response = await fetch(`${API_BASE_URL}/sign-in`, {
       method: "POST",
       body: JSON.stringify({ username, password }),
     });
@@ -45,7 +43,6 @@ export const logIn = async (
     const { message, body: user } = await response.json();
 
     storeUser(user, rememberMe);
-    // Router.navigate("/");
     return message;
   } catch (error) {
     logOut();

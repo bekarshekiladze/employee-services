@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { getStoredUser, logOut } from "../../auth/auth";
 import { avatar, icon } from "../../utils/assetLoader";
+import { useAuth } from "../../contexts/AuthContext";
 
 interface HeaderProps {
   onBurgerClick: () => void;
@@ -12,6 +13,7 @@ export default function HeaderComponent({
   isSidebarOpen,
 }: HeaderProps) {
   const currentUser = getStoredUser();
+  const { user, logout } = useAuth();
 
   return (
     <header className="header">
