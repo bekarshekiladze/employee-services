@@ -1,6 +1,6 @@
 import { avatar, icon } from "../../utils/assetLoader.js";
 import { formatDate } from "../../utils/formatDate.js";
-import { getUser } from "../../utils/getUser.js";
+import { getUser } from "../../auth/getUser.js";
 
 export const UserDetails = async (id: string) => {
   const user = await getUser(id);

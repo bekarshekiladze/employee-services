@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { avatar, icon } from "../../utils/assetLoader";
 import { useAuth } from "../../contexts/AuthContext";
 
@@ -39,7 +39,7 @@ export default function HeaderComponent({
           </button>
           {/* user profile */}
           <div className="user-profile">
-            <a className="user-info" href={`/user/${user?._id}`}>
+            <Link className="user-info" to={`/users/${user?._id}`}>
               <div className="user-info-content">
                 <img
                   className="img avatar"
@@ -51,7 +51,7 @@ export default function HeaderComponent({
                   {user?.first_name || "Dummy"} {user?.last_name || "Name"}
                 </p>
               </div>
-            </a>
+            </Link>
             <button className="logout-btn" onClick={logout}>
               <img src={icon("power.svg")} />
             </button>

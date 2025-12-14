@@ -13,7 +13,7 @@ export default function EmployeeCardComponent({ employee }: EmployeeCardProps) {
   };
 
   return (
-    <article className="employee" data-id={employee._id} onClick={handleClick}>
+    <article className="employee" onClick={handleClick}>
       {/* avatar */}
       <div className="avatar">
         <div
