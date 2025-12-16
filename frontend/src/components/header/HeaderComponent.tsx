@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { avatar, icon } from "../../utils/assetLoader";
 import { useAuth } from "../../contexts/AuthContext";
+import { NAV_ITEMS } from "./navConfig";
 
 interface HeaderProps {
   onBurgerClick: () => void;
@@ -23,12 +24,15 @@ export default function HeaderComponent({
         </a>
         {/* Navbar */}
         <nav className="navbar">
-          <NavLink to="/" className="nav-link address-book-link">
-            address book
-          </NavLink>
-          <NavLink to="/settings" className="nav-link settings-link">
-            Settings
-          </NavLink>
+          {NAV_ITEMS.filter(
+            (item) => user?.role && item.roles.includes(user?.role)
+          ).map((item) => {
+            return (
+              <NavLink key={item.path} to={item.path} className="nav-link">
+                {item.label}
+              </NavLink>
+            );
+          })}
         </nav>
         {/* Info */}
         <div className="header-info">

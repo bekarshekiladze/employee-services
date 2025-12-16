@@ -1,5 +1,5 @@
 import { Header } from "../components/Header/Header-bak.js";
-import { SettingsComponent } from "../components/SettingsComponent/SettingsComponent.js";
+import { SettingsComponent } from "../components/SettingsComponent.js";
 import { clearRoot } from "../utils/clearRoot.js";
 
 export const Settings = async () => {

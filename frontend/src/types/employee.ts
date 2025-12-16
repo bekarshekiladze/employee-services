@@ -35,7 +35,7 @@ export type Employee = {
   room: string;
   date_birth: DateOfBirth;
   desk_number: number;
-  manager: Manager;
+  manager: Manager | null;
   phone: string;
   email: string;
   skype: string;

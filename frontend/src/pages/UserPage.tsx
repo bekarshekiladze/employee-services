@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 import { Employee } from "../types/employee";
 import { API_BASE_URL } from "../config";
 import { avatar, icon } from "../utils/assetLoader";
@@ -54,6 +54,7 @@ export default function UserPage() {
     skype,
     user_avatar,
     visa: [{ issuing_country, start_date, end_date, type }],
+    manager,
   } = employee;
 
   return (
@@ -138,13 +139,20 @@ export default function UserPage() {
                   <div className="value">{formatDate(date_birth)}</div>
                 </div>
 
-                <div className="row">
-                  <div className="field">
-                    <img src={icon("user.svg")} className="field-icon" />
-                    <span className="field-name">Manager</span>
+                {manager && (
+                  <div className="row">
+                    <div className="field">
+                      <img src={icon("user.svg")} className="field-icon" />
+                      <span className="field-name">Manager</span>
+                    </div>
+                    <NavLink
+                      to={`/users/${manager.id}`}
+                      className="value blue-text"
+                    >
+                      John Snow
+                    </NavLink>
                   </div>
-                  <div className="value blue-text">John Snow</div>
-                </div>
+                )}
               </div>
             </div>
 

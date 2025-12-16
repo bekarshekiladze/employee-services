@@ -1,9 +1,12 @@
 .settings-section {
   --outline-1: 1px solid rgba(11, 2, 88, 0.25);
-  margin-top: var(--header-height);
+  --settings-padding: 1rem;
+  padding: var(--settings-padding);
+  padding-top: calc(var(--header-height) + var(--settings-padding));
 }
 .settings-center {
-  margin: 1rem auto;
+  // margin: 1rem auto;
+  width: 100%;
   border-radius: 0.25rem;
   box-shadow: var(--box-shadow-1);
   overflow: hidden;
@@ -88,6 +91,7 @@
       border: var(--outline-1);
       border-radius: 0.25rem;
       .role-btn {
+        background: white;
         color: var(--clr-grey);
         text-transform: uppercase;
         font-weight: 600;
@@ -156,6 +160,11 @@
 
       // roles container
       .roles-container {
+        &.vacation-role {
+          .active {
+            background: var(--clr-dark-blue3);
+          }
+        }
         .role-btn {
           font-weight: 600;
           flex: 1;
@@ -166,6 +175,12 @@
   }
 }
 @media screen and (max-width: 48rem) {
+  .settings-section {
+    --settings-padding: 0.25rem;
+    padding: var(--settings-padding);
+    padding-top: calc(var(--header-height) + var(--settings-padding));
+  }
+
   .section-header {
     .title {
       font-size: 1.2rem;

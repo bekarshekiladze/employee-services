@@ -52,3 +52,9 @@
     background: var(--clr-dark-blue2);
   }
 }
+
+@media screen and (max-width: 24rem) {
+  .not-found-card {
+    width: 95vw;
+  }
+}

@@ -1,5 +1,5 @@
 .side-menu {
-  position: absolute;
+  position: fixed;
   z-index: 15;
   background: rgba(61, 47, 47, 0.5);
   top: var(--header-height);
@@ -19,7 +19,7 @@
 }
 
 .backdrop {
-  position: absolute;
+  position: fixed;
   inset: var(--header-height) 0 0 0;
   background: rgba(0, 0, 0, 0.5);
   opacity: 0;
@@ -72,6 +72,20 @@
   padding: 1rem 1.5rem 2rem;
 
   box-shadow: var(--box-shadow-underline);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: start;
+
+  .side-nav-link {
+    padding: 0.25rem;
+    transition: box-shadow 0.3s ease-in-out;
+
+    &.active {
+      box-shadow: var(--box-shadow-underline-2);
+    }
+  }
 }
 
 /* support */
