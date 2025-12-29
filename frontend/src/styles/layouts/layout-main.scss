@@ -1,0 +1,27 @@
+.main {
+  height: 100%;
+}
+.main-center-desktop {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2.5rem;
+}
+
+.mobile-content {
+  display: none;
+}
+
+.tabs-panel {
+  height: var(--tabs-panel-height);
+}
+@media screen and (max-width: 80rem) {
+  .main-center-desktop {
+    gap: 1rem;
+  }
+}
+@media screen and (max-width: 60rem) {
+  .main-center-desktop {
+    gap: 0.5rem;
+  }
+}

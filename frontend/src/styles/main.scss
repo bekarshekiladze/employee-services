@@ -1,0 +1,25 @@
+/* Globals */
+@forward "./globals/fonts";
+@forward "./globals/variables";
+@forward "./globals/base";
+@forward "./globals/utilities";
+
+/* Layouts */
+@forward "./layouts/layout-main";
+@forward "./layouts/layout-mobile";
+@forward "./layouts/responsive";
+@forward "./layouts/container";
+
+/* Components */
+@forward "./components/header";
+@forward "./components/sidebar";
+@forward "./components/search";
+@forward "./components/employees";
+@forward "./components/not-found";
+@forward "./components/settings";
+
+/* Pages */
+@forward "./pages/login";
+@forward "./pages/user-details";
+@forward "./pages/not-found";
+@forward "./pages/forbidden";

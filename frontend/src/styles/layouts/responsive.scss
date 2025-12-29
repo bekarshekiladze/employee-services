@@ -1,0 +1,9 @@
+/* Main's Desktop content <-> Mobile content */
+@media screen and (max-width: 48rem) {
+  .desktop-content {
+    display: none;
+  }
+  .mobile-content {
+    display: block;
+  }
+}

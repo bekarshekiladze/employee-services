@@ -1,14 +1,16 @@
-import Router from "./js/Router.js";
-import { Home } from "./js/pages/Home.js";
-import { LogIn } from "./js/pages/LogIn.js";
-import { UserPage } from "./js/pages/UserPage.js";
-import { clearRoot } from "./js/utils/clearRoot.js";
-import { removeAllListeners } from "./js/utils/eventListenerCleaner.js";
+import Router from "./Router.js";
+import { Home } from "./pages/Home-bak.js";
+import { LogIn } from "./pages/LogIn-bak.js";
+import { Settings } from "./pages/Settings-bak.js";
+import { UserPage } from "./pages/UserPage-bak.js";
+import { clearRoot } from "./utils/clearRoot.js";
+import { removeAllListeners } from "./utils/eventListenerCleaner.js";
 
 removeAllListeners();
 const root = document.getElementById("root");
 
 Router.add("/", Home, true);
+Router.add("/settings", Settings, true);
 Router.add(
   "/user/:id",
   (params) => {

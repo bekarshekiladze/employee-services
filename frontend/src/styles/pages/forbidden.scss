@@ -1,0 +1,74 @@
+.forbidden-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--clr-light-grey);
+}
+
+.forbidden-card {
+  padding: 3.125rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: var(--box-shadow-1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+
+  text-align: center;
+}
+
+.forbidden-image {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.forbidden-title {
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--clr-blue);
+  margin: 0;
+  line-height: 1;
+}
+
+.forbidden-message {
+  font-size: 1.25rem;
+  color: var(--clr-grey);
+  margin: 0;
+  font-weight: 600;
+}
+
+.forbidden-description {
+  font-size: 1rem;
+  color: var(--clr-grey);
+  margin: 0;
+}
+
+.forbidden-btn {
+  color: var(--clr-light-grey);
+  background: var(--clr-blue);
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--clr-dark-blue);
+  }
+
+  &:active {
+    background: var(--clr-dark-blue2);
+  }
+}
+
+@media screen and (max-width: 36rem) {
+  .forbidden-card {
+    width: 95vw;
+  }
+}

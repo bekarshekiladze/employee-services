@@ -1,0 +1,45 @@
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--secondary-font);
+  font-weight: 400;
+  background-color: var(--clr-light-grey2);
+}
+
+main {
+  position: relative;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  border: none;
+  color: unset;
+  background: unset;
+}
+
+a {
+  text-decoration: none;
+  color: unset;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
