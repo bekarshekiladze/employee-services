@@ -40,12 +40,14 @@ npm install
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:3000
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:3000
 ```
 
 - `.env.production` - with content:
 
 ```env
 VITE_API_BASE_URL=https://employee-services-be.onrender.com
+NEXT_PUBLIC_API_BASE_URL=https://employee-services-be.onrender.com
 ```
 
 4. Start local web server:
