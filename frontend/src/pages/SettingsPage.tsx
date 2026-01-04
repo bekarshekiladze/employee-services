@@ -2,8 +2,7 @@ import SettingsComponent from "../components/SettingsComponent";
 import useEmployees from "../hooks/useEmployees";
 
 export default function SettingsPage() {
-  const { employees, isLoading, updateEmployeeRole, updatingUserId } =
-    useEmployees();
+  const { employees, isLoading, updateEmployeeRole } = useEmployees();
 
   if (isLoading) {
     return <div className="loading">Loading...</div>;
@@ -13,7 +12,6 @@ export default function SettingsPage() {
     <SettingsComponent
       employees={employees}
       updateEmployeeRole={updateEmployeeRole}
-      updatingUserId={updatingUserId}
     />
   );
 }

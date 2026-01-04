@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 
 import "../../src/styles/main.scss";
+import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "Employee Services",
@@ -15,7 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

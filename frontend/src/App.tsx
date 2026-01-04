@@ -5,7 +5,7 @@ import SettingsPage from "./pages/SettingsPage";
 import UserPage from "./pages/UserPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { AuthProvider } from "./contexts/AuthContext";
-import ProtectedRoute from "./components/ProtectedRoute";
+// import ProtectedRoute from "./components/ProtectedRoute";
 import ProtectedLayout from "./components/ProtectedLayout";
 import RequireRole from "./components/RequireRole";
 import ForbiddenPage from "./pages/ForbiddenPage";

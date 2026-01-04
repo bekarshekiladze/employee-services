@@ -1,4 +1,7 @@
-import { Link, NavLink } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { avatar, icon } from "../../utils/assetLoader";
 import { useAuth } from "../../contexts/AuthContext";
 import { NAV_ITEMS } from "./navConfig";
@@ -13,6 +16,7 @@ export default function HeaderComponent({
   isSidebarOpen,
 }: HeaderProps) {
   const { user, logout } = useAuth();
+  const pathname = usePathname();
 
   return (
     <header className="header">
@@ -27,10 +31,15 @@ export default function HeaderComponent({
           {NAV_ITEMS.filter(
             (item) => user?.role && item.roles.includes(user?.role)
           ).map((item) => {
+            const isActive = pathname === item.path;
             return (
-              <NavLink key={item.path} to={item.path} className="nav-link">
+              <Link 
+                key={item.path} 
+                href={item.path} 
+                className={`nav-link ${isActive ? "active" : ""}`}
+              >
                 {item.label}
-              </NavLink>
+              </Link>
             );
           })}
         </nav>
@@ -43,7 +52,7 @@ export default function HeaderComponent({
           </button>
           {/* user profile */}
           <div className="user-profile">
-            <Link className="user-info" to={`/users/${user?._id}`}>
+            <Link className="user-info" href={`/users/${user?._id}`}>
               <div className="user-info-content">
                 <img
                   className="img avatar"

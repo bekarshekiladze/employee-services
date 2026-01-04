@@ -1,11 +1,23 @@
 export const avatar = (file: string) => {
-  return new URL(`../assets/images/avatars/${file}`, import.meta.url).href;
+  try {
+    return require(`@/assets/images/avatars/${file}`).default.src;
+  } catch {
+    return "/images/fallback.webp";
+  }
 };
 
 export const icon = (file: string) => {
-  return new URL(`../assets/images/icons/${file}`, import.meta.url).href;
+  try {
+    return require(`@/assets/images/icons/${file}`).default.src;
+  } catch {
+    return "/images/fallback.webp";
+  }
 };
 
 export const image = (file: string) => {
-  return new URL(`../assets/images/${file}`, import.meta.url).href;
+  try {
+    return require(`@/assets/images/${file}`).default.src;
+  } catch {
+    return "/images/fallback.webp";
+  }
 };

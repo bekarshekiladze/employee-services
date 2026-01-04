@@ -1,3 +1,5 @@
+"use client";
+
 import {
   createContext,
   ReactNode,
@@ -6,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Employee } from "../types/employee";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 import * as authService from "../auth/auth";
 
@@ -27,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<Employee | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   useEffect(() => {
     const storedUser = authService.getStoredUser();
@@ -43,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (result) {
       const newUser = authService.getStoredUser();
       setUser(newUser);
-      navigate("/");
+      // navigate("/");
     }
     return result;
   };
@@ -51,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     authService.logOut();
     setUser(null);
-    navigate("/sign-in");
+    // navigate("/sign-in");
   };
 
   return (
