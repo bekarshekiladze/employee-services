@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { avatar, icon } from "../utils/assetLoader";
-import { NAV_ITEMS } from "./header/navConfig";
+import { NAV_ITEMS } from "./Header/navConfig";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -58,9 +58,9 @@ export default function SidebarComponent({ isOpen, onClose }: SidebarProps) {
         ).map((item) => {
           const isActive = pathname === item.path;
           return (
-            <Link 
-              key={item.path} 
-              href={item.path} 
+            <Link
+              key={item.path}
+              href={item.path}
               className={`side-nav-link ${isActive ? "active" : ""}`}
               onClick={onClose}
             >

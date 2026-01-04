@@ -1,7 +1,9 @@
-import SettingsComponent from "../components/SettingsComponent";
-import useEmployees from "../hooks/useEmployees";
+"use client";
 
-export default function SettingsPage() {
+import SettingsComponent from "@/components/SettingsComponent";
+import useEmployees from "@/hooks/useEmployees";
+
+export default function page() {
   const { employees, isLoading, updateEmployeeRole } = useEmployees();
 
   if (isLoading) {
