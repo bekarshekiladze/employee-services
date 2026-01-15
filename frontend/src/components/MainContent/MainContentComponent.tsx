@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react";
 import { SearchMode, SearchParams, ViewMode } from "../../types/mainContent";
 import SearchSectionComponent from "./SearchSection/SearchSectionComponent";
@@ -14,7 +16,6 @@ export default function MainContentComponent() {
 
   const [searchMode, setSearchMode] = useState<SearchMode>("basic");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
 
   const filteredEmployees = useFilteredEmployees(
     employees,

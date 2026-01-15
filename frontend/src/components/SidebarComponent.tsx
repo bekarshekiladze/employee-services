@@ -1,5 +1,8 @@
+"use client";
+
 import { useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { avatar, icon } from "../utils/assetLoader";
 import { NAV_ITEMS } from "./Header/navConfig";
@@ -11,6 +14,7 @@ interface SidebarProps {
 
 export default function SidebarComponent({ isOpen, onClose }: SidebarProps) {
   const { logout, user } = useAuth();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (isOpen) {
@@ -28,8 +32,8 @@ export default function SidebarComponent({ isOpen, onClose }: SidebarProps) {
   return (
     <aside className={`side-menu ${isOpen ? "open" : ""}`} id="side-menu">
       {/* profile */}
-      <NavLink
-        to={`/users/${user?._id}`}
+      <Link
+        href={`/users/${user?._id}`}
         className="side-user-profile"
         onClick={onClose}
       >
@@ -46,16 +50,22 @@ export default function SidebarComponent({ isOpen, onClose }: SidebarProps) {
         <button className="logout-btn" onClick={logout}>
           Sign out
         </button>
-      </NavLink>
+      </Link>
       {/* navbar */}
       <nav className="side-navbar">
         {NAV_ITEMS.filter(
           (item) => user?.role && item.roles.includes(user?.role)
         ).map((item) => {
+          const isActive = pathname === item.path;
           return (
-            <NavLink key={item.path} to={item.path} className="side-nav-link">
+            <Link
+              key={item.path}
+              href={item.path}
+              className={`side-nav-link ${isActive ? "active" : ""}`}
+              onClick={onClose}
+            >
               {item.label}
-            </NavLink>
+            </Link>
           );
         })}
       </nav>

@@ -1,4 +1,8 @@
-import { useNavigate } from "react-router-dom";
+"use client";
+
+import { useRouter } from "next/navigation";
+// import { useNavigate } from "react-router-dom";
+
 import { Employee } from "../../../types/employee";
 import { avatar } from "../../../utils/assetLoader";
 
@@ -7,10 +11,11 @@ interface EmployeeRowProps {
 }
 
 export default function EmployeeRowComponent({ employee }: EmployeeRowProps) {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
+  const router = useRouter();
 
   const handleClick = () => {
-    navigate(`/users/${employee._id}`);
+    router.push(`/users/${employee._id}`);
   };
 
   return (

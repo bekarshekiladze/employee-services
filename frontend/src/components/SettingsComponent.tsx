@@ -1,18 +1,18 @@
 import { Employee, Role } from "../types/employee";
 import { useState } from "react";
 import { avatar } from "../utils/assetLoader";
-import { NavLink } from "react-router-dom";
+// import { NavLink } from "react-router-dom";
+import Link from "next/link";
 
 interface SettingsComponentProps {
   employees: Employee[];
   updateEmployeeRole: (userId: string, role: Role) => Promise<boolean>;
-  updatingUserId: string | null;
+  // updatingUserId: string | null;
 }
 
 export default function SettingsComponent({
   employees,
   updateEmployeeRole,
-  updatingUserId,
 }: SettingsComponentProps) {
   const [filter, setFilter] = useState("");
 
@@ -79,8 +79,8 @@ export default function SettingsComponent({
                         alt={`${employee.first_name} ${employee.last_name}`}
                       />
                     </div>
-                    <NavLink
-                      to={`/users/${employee._id}`}
+                    <Link
+                      href={`/users/${employee._id}`}
                       className="name-wrapper"
                     >
                       <h5>
@@ -89,7 +89,7 @@ export default function SettingsComponent({
                       <h5>
                         {employee.first_native_name} {employee.last_native_name}
                       </h5>
-                    </NavLink>
+                    </Link>
                   </div>
                 </td>
                 <td>

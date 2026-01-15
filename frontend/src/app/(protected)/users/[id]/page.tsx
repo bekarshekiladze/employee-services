@@ -1,12 +1,16 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { NavLink, useParams } from "react-router-dom";
-import { Employee } from "../types/employee";
-import { API_BASE_URL } from "../config";
-import { avatar, icon } from "../utils/assetLoader";
-import { formatDate } from "../utils/formatDate";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { Employee } from "@/types/employee";
+import { API_BASE_URL } from "@/config";
+import { avatar, icon } from "@/utils/assetLoader";
+import { formatDate } from "@/utils/formatDate";
 
 export default function UserPage() {
-  const { id } = useParams<{ id: string }>();
+  const params = useParams();
+  const id = params?.id as string;
   const [employee, setEmployee] = useState<Employee | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -145,12 +149,12 @@ export default function UserPage() {
                       <img src={icon("user.svg")} className="field-icon" />
                       <span className="field-name">Manager</span>
                     </div>
-                    <NavLink
-                      to={`/users/${manager.id}`}
+                    <Link
+                      href={`/users/${manager.id}`}
                       className="value blue-text"
                     >
                       John Snow
-                    </NavLink>
+                    </Link>
                   </div>
                 )}
               </div>

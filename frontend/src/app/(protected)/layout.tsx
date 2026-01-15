@@ -1,11 +1,17 @@
-import { useState } from "react";
-import HeaderComponent from "./Header/HeaderComponent";
-import SidebarComponent from "./SidebarComponent";
-import BackdropComponent from "./BackdropComponent";
-import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
+"use client";
 
-export default function ProtectedLayout() {
+import { useState } from "react";
+import HeaderComponent from "@/components/Header/HeaderComponent";
+import SidebarComponent from "@/components/SidebarComponent";
+import BackdropComponent from "@/components/BackdropComponent";
+import { useAuth } from "@/contexts/AuthContext";
+import { redirect } from "next/navigation";
+
+export default function ProtectedLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { isAuthenticated, isLoading } = useAuth();
 
@@ -14,7 +20,7 @@ export default function ProtectedLayout() {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/sign-in" />;
+    redirect("/login");
   }
 
   return (
@@ -37,7 +43,7 @@ export default function ProtectedLayout() {
           setIsSidebarOpen(false);
         }}
       />
-      <Outlet />
+      {children}
     </>
   );
 }

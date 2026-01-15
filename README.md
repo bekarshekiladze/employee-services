@@ -39,13 +39,13 @@ npm install
 - `.env.development` - with content:
 
 ```env
-VITE_API_BASE_URL=http://127.0.0.1:3000
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:3000
 ```
 
 - `.env.production` - with content:
 
 ```env
-VITE_API_BASE_URL=https://employee-services-be.onrender.com
+NEXT_PUBLIC_API_BASE_URL=https://employee-services-be.onrender.com
 ```
 
 4. Start local web server:
@@ -61,10 +61,10 @@ npm run build
 ```
 
 ```sh
-npm run preview
+npm run start
 ```
 
-> **Note:** The preview will use the production backend URL from `.env.production`. Also, the deployed version uses free backend hosting, so the first response might be delayed.
+> **Note:** The production build will use the production backend URL from `.env.production`. Also, the deployed version uses free backend hosting, so the first response might be delayed.
 
 #### Live Demo
 
